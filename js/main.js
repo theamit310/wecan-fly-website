@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const WHATSAPP = '917045553717';
+  const WHATSAPP = '919136850423';
 
   // Mobile menu
   const burger = $('.burger'), nav = $('.nav');
@@ -10,48 +10,13 @@
     burger.setAttribute('aria-expanded', open);
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     nav.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    $$('main, .foot, .dock').forEach(e => e.inert = open);
   };
   burger.addEventListener('click', () => menu(burger.getAttribute('aria-expanded') !== 'true'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
   nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
   matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) menu(false); });
-
-  // Hero: the logo's plane flies its own contrail once, on load
-  const plane = $('.sky image'), trail = $('.sky .t1');
-  if (plane && !calm.matches) {
-    const len = trail.getTotalLength(), t0 = performance.now() + 250, dur = 2300;
-    const ease = t => 1 - Math.pow(1 - t, 2.6);
-    const put = p => {
-      const a = trail.getPointAtLength(len * Math.max(0, p - .004)), b = trail.getPointAtLength(len * p);
-      const deg = p > .004 ? Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI : -8;
-      plane.setAttribute('transform', `translate(${b.x} ${b.y}) rotate(${deg + 25})`);
-    };
-    // the contrail is drawn by the same clock so it never outruns the plane
-    const lines = $$('.sky path'); lines.forEach(l => { l.style.animation = 'none'; l.style.strokeDashoffset = 1; });
-    // start where the path enters the screen, however wide the window is
-    const hero = $('.hero').getBoundingClientRect(), left = 1440 - hero.width / (hero.height / 800) - 40;
-    let lo = 0, hi = 1; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; trail.getPointAtLength(len * m).x < left ? lo = m : hi = m; }
-    const step = now => {
-      const p = lo + (1 - lo) * ease(Math.min(1, Math.max(0, (now - t0) / dur)));
-      put(p); lines.forEach(l => l.style.strokeDashoffset = 1 - p);
-      if (p < 1) requestAnimationFrame(step);
-    };
-    put(lo); requestAnimationFrame(step);
-  }
-
-  // Trip board: the photo follows the row you point at
-  const peek = $$('.peek img');
-  if (peek.length) {
-    const rows = $$('.board li a');
-    const show = i => {
-      if (peek[i].classList.contains('on')) return;
-      peek.forEach(p => { p.classList.toggle('was', p.classList.contains('on')); p.classList.remove('on'); });
-      peek[i].classList.add('on');
-      rows.forEach((r, n) => r.classList.toggle('on', n === i));
-    };
-    rows.forEach((r, i) => { r.addEventListener('pointerenter', () => show(i)); r.addEventListener('focus', () => show(i)); });
-  }
 
   // Route map
   const map = $('#routes');
@@ -68,8 +33,8 @@
       s.addEventListener('click', () => go(p.id));
       return [hit, dot];
     });
-    const arc = [el('path', { fill: 'none', stroke: '#fff', 'stroke-linecap': 'round' }, g), el('path', { fill: 'none', stroke: '#a5e35f', 'stroke-linecap': 'round' }, g)];
-    const dotA = el('circle', { fill: '#fff' }, g), dotB = el('circle', { fill: '#a5e35f' }, g);
+    const arc = [el('path', { fill: 'none', stroke: '#ffb81c', 'stroke-linecap': 'round' }, g), el('path', { fill: 'none', stroke: '#ff7fb0', 'stroke-linecap': 'round' }, g)];
+    const dotA = el('circle', { fill: '#fff' }, g), dotB = el('circle', { fill: '#ff7fb0' }, g);
     const lblA = el('text', {}, g), lblB = el('text', {}, g); lblA.textContent = 'Navi Mumbai';
     const jet = el('image', { href: 'images/plane-white.png', width: 1, height: 1, x: -.5, y: -.5 }, g);
     let cam = null, raf = 0;
@@ -195,4 +160,38 @@
       }
     });
   });
+
+  // Reviews (js/reviews.js). Good-to-know cards fill the belt until there are three real reviews.
+  const box = $('.reviews');
+  if (box) {
+    const real = window.REVIEWS || [], ready = real.length >= 3;
+    const list = ready ? real : window.GOOD_TO_KNOW || [];
+    if (list.length) {
+      const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+      const card = r => {
+        const li = el('li'), foot = el('footer');
+        if (r.ask) { li.className = 'fact'; li.append(el('h3', r.ask), el('p', r.text)); return li; }
+        foot.append(el('b', r.name), ...[r.from, r.trip].filter(Boolean).map(t => el('span', t)));
+        li.append(el('blockquote', r.text), foot);
+        return li;
+      };
+      // two identical halves make the loop seamless; short lists repeat to fill wide screens
+      const run = $('.run', box), sets = 2 * Math.ceil(3200 / (list.length * 320));
+      for (let i = 0; i < sets; i++) {
+        const ul = el('ul');
+        if (i) ul.setAttribute('aria-hidden', 'true');
+        ul.append(...list.map(card));
+        run.append(ul);
+      }
+      if (ready) $('h2', box).textContent = 'What our travellers say';
+      box.hidden = false;
+      run.style.setProperty('--t', run.scrollWidth / 2 / 40 + 's');
+      const stop = $('button', box);
+      stop.addEventListener('click', () => {
+        const paused = box.classList.toggle('paused');
+        stop.textContent = paused ? 'Play' : 'Pause';
+        stop.setAttribute('aria-label', paused ? 'Play moving cards' : 'Pause moving cards');
+      });
+    }
+  }
 })();
