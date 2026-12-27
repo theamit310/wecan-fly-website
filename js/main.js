@@ -29,12 +29,15 @@
     };
     // the contrail is drawn by the same clock so it never outruns the plane
     const lines = $$('.sky path'); lines.forEach(l => { l.style.animation = 'none'; l.style.strokeDashoffset = 1; });
+    // start where the path enters the screen, however wide the window is
+    const hero = $('.hero').getBoundingClientRect(), left = 1440 - hero.width / (hero.height / 800) - 40;
+    let lo = 0, hi = 1; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; trail.getPointAtLength(len * m).x < left ? lo = m : hi = m; }
     const step = now => {
-      const p = ease(Math.min(1, Math.max(0, (now - t0) / dur)));
+      const p = lo + (1 - lo) * ease(Math.min(1, Math.max(0, (now - t0) / dur)));
       put(p); lines.forEach(l => l.style.strokeDashoffset = 1 - p);
       if (p < 1) requestAnimationFrame(step);
     };
-    put(0); requestAnimationFrame(step);
+    put(lo); requestAnimationFrame(step);
   }
 
   // Trip board: the photo follows the row you point at
@@ -53,10 +56,18 @@
   // Route map
   const map = $('#routes');
   if (map) {
-    const svg = $('.canvas svg', map), info = $('.info', map), chips = $$('.chips button', map), data = JSON.parse($('#places').textContent);
+    const svg = $('.canvas svg', map), info = $('.info', map), chips = $$('.chips a', map), data = JSON.parse($('#places').textContent);
     const from = data.mumbai, NS = 'http://www.w3.org/2000/svg';
     const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
     const g = $('.live', svg);
+    // every place is on the map and can be clicked there too
+    const spots = el('g', {}, svg); svg.insertBefore(spots, g);
+    const dots = data.list.map(p => {
+      const s = el('g', { class: 'spot' }, spots); el('title', {}, s).textContent = p.name;
+      const hit = el('circle', { cx: p.at[0], cy: p.at[1], fill: 'transparent' }, s), dot = el('circle', { class: 'dot', cx: p.at[0], cy: p.at[1] }, s);
+      s.addEventListener('click', () => go(p.id));
+      return [hit, dot];
+    });
     const arc = [el('path', { fill: 'none', stroke: '#fff', 'stroke-linecap': 'round' }, g), el('path', { fill: 'none', stroke: '#a5e35f', 'stroke-linecap': 'round' }, g)];
     const dotA = el('circle', { fill: '#fff' }, g), dotB = el('circle', { fill: '#a5e35f' }, g);
     const lblA = el('text', {}, g), lblB = el('text', {}, g); lblA.textContent = 'Navi Mumbai';
@@ -83,6 +94,7 @@
       // the second line tapers in from the first, like the pair in the logo
       arc[1].setAttribute('d', 'M' + pts.map((p, i) => { const k = Math.sin(Math.PI * t * i / 40); return [p[0] + ox * k, p[1] + oy * k].join(' '); }).join('L')); arc[1].setAttribute('stroke-width', 3 * u);
       [[dotA, from], [dotB, to]].forEach(([d, p]) => { d.setAttribute('cx', p[0]); d.setAttribute('cy', p[1]); d.setAttribute('r', 7 * u); });
+      dots.forEach(([hit, dot]) => { hit.setAttribute('r', 16 * u); dot.setAttribute('r', 5 * u); });
       const south = to[1] > from[1];
       [[lblA, from, south ? -18 : 34], [lblB, to, south ? 36 : -20]].forEach(([l, p, d]) => {
         l.setAttribute('x', p[0]); l.setAttribute('y', p[1] + d * u); l.setAttribute('font-size', 19 * u); l.setAttribute('stroke-width', 4 * u); l.setAttribute('text-anchor', 'middle');
@@ -97,7 +109,7 @@
     const go = (id, still) => {
       const d = data.list.find(p => p.id === id), target = frame(d.at), start = cam || target, t0 = performance.now();
       now = id; cancelAnimationFrame(raf);
-      chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.id === id));
+      chips.forEach(c => c.dataset.id === id ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'));
       $('h3', info).textContent = d.name + ', ' + d.area; $('[data-f=lead]', info).textContent = d.lead;
       $('[data-f=when]', info).textContent = d.when; $('[data-f=air]', info).textContent = d.air;
       const a = $('.txt', info); a.href = 'destinations.html#' + id; $('span', a).textContent = 'Read about ' + d.name;
@@ -113,7 +125,7 @@
       };
       raf = requestAnimationFrame(tick);
     };
-    chips.forEach(c => c.addEventListener('click', () => go(c.dataset.id)));
+    chips.forEach(c => c.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(c.dataset.id); }));
     go('kerala', true);
     new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); if (now === 'kerala') go('kerala'); } }, { threshold: .45 }).observe($('.canvas', map));
     new ResizeObserver(() => { cancelAnimationFrame(raf); go(now, true); }).observe($('.canvas', map));
