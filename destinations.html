@@ -1,764 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover amazing destinations with WeCan Fly - from Uttarakhand's spiritual retreats to Himachal's hill stations, and international gems like Dubai, Thailand, and Australia.">
-    <meta name="keywords" content="Uttarakhand tourism, Rishikesh, Nainital, Shimla, Manali, Himachal Pradesh, Dubai packages, Thailand tourism, Australia travel, Indian tourist spots, International travel packages">
-    
-    <title>Destinations - WeCan Fly</title>
-    
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <style>
-        .destination-detail {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 60px;
-            padding-bottom: 60px;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .destination-detail:last-child {
-            border-bottom: none;
-        }
-        
-        .destination-detail-image {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-        
-        .destination-detail-content h2 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: var(--dark-color);
-        }
-        
-        .destination-highlight {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        
-        .destination-highlight i {
-            color: var(--primary-color);
-            margin-right: 10px;
-        }
-        
-        .destination-facts {
-            background-color: #f9f9f9;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-        
-        .destination-facts h3 {
-            margin-bottom: 15px;
-        }
-        
-        .fact-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-        
-        .page-banner {
-            height: 400px;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/india-map-bg.jpg');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-        
-        .page-banner h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-        
-        .page-banner p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-        }
-        
-        @media (max-width: 992px) {
-            .destination-detail {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Destinations in India and abroad | WeCanFlai</title>
+  <meta name="description" content="When to go, where to fly in and what to see in Rishikesh, Nainital, Shimla, Manali, Jaipur, Goa, Kerala, Thailand, Dubai and Australia.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Destinations in India and abroad | WeCanFlai">
+  <meta property="og:description" content="When to go, where to fly in and what to see in Rishikesh, Nainital, Shimla, Manali, Jaipur, Goa, Kerala, Thailand, Dubai and Australia.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WeCanFlai">
+  <meta property="og:image" content="images/share.jpg">
+  <link rel="icon" href="images/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="images/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="css/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script src="js/main.js?v=2" defer></script>
 </head>
 <body>
-    <!-- Header Section -->
-    <header>
-        <div class="container nav-container">
-            <div class="logo">
-                <img src="images/logo.png" alt="WeCan Fly Logo">
-                <div>
-                    <h1>WeCan Fly</h1>
-                    <span>Travel India, Live Free</span>
-                </div>
-            </div>
-            
-            <button class="hamburger" aria-label="Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="destinations.html" class="active">Destinations</a></li>
-                    <li><a href="packages.html">Packages</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    
-    <!-- Page Banner -->
-    <section class="page-banner">
-        <div class="banner-content">
-            <h1>Explore Spectacular Destinations</h1>
-            <p>From the spiritual retreats of Uttarakhand to the snow-capped mountains of Himachal Pradesh and exciting international destinations</p>
-        </div>
-    </section>
-    
-    <!-- Destinations Section -->
-    <section class="destination-details">
-        <div class="container">
-            <!-- Ad Space -->
-            <div class="ad-container">
-                <p>Space reserved for Google AdSense</p>
-            </div>
-            
-            <!-- Domestic Destinations Header -->
-            <h2 class="section-title" style="text-align: center; margin: 0 0 30px;">Domestic Destinations</h2>
-            <p style="text-align: center; margin-bottom: 40px;">Explore our handpicked destinations across India with special focus on Uttarakhand and Himachal Pradesh</p>
-            
-            <!-- Uttarakhand - Rishikesh -->
-            <div id="rishikesh" class="destination-detail animate-on-scroll">
-                <div class="destination-detail-image">
-                    <img src="images/rishikesh-large.jpg" alt="Rishikesh, Yoga Capital of the World">
-                </div>
-                <div class="destination-detail-content">
-                    <h2>Rishikesh, Uttarakhand</h2>
-                    <p>Known as the "Yoga Capital of the World," Rishikesh is a spiritual hub situated on the banks of the sacred Ganges River. This picturesque city offers the perfect blend of spiritual enlightenment, adventure activities, and natural beauty.</p>
-                    
-                    <div class="destination-facts">
-                        <h3>Quick Facts</h3>
-                        <div class="fact-list">
-                            <div class="destination-highlight">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Uttarakhand</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-thermometer-half"></i>
-                                <span>Best Time: September - April</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-plane"></i>
-                                <span>Nearest Airport: Dehradun (35 km)</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-language"></i>
-                                <span>Languages: Hindi, Garhwali</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>Top attractions include the iconic suspension bridges of Laxman Jhula and Ram Jhula, serene ashrams, evening Ganga Aarti ceremony at Triveni Ghat, and thrilling adventure sports like white water rafting and bungee jumping.</p>
-                    
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>World-renowned yoga and meditation retreats</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Thrilling adventure activities including white water rafting</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Spiritual experiences along the sacred Ganges River</span>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <a href="packages.html#rishikesh" class="btn">View Rishikesh Packages</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Uttarakhand - Nainital -->
-            <div id="nainital" class="destination-detail animate-on-scroll">
-                <div class="destination-detail-image">
-                    <img src="images/nainital-large.jpg" alt="Nainital Lake View">
-                </div>
-                <div class="destination-detail-content">
-                    <h2>Nainital, Uttarakhand</h2>
-                    <p>Nestled in the Kumaon foothills of the Himalayas, Nainital is a charming hill station built around the emerald Naini Lake. Known as the "Lake District of India," it offers breathtaking mountain scenery, pleasant weather, and a variety of outdoor activities.</p>
-                    
-                    <div class="destination-facts">
-                        <h3>Quick Facts</h3>
-                        <div class="fact-list">
-                            <div class="destination-highlight">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Uttarakhand</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-thermometer-half"></i>
-                                <span>Best Time: March - June & September - November</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-plane"></i>
-                                <span>Nearest Airport: Pantnagar (65 km)</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-language"></i>
-                                <span>Languages: Hindi, Kumaoni</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>Key attractions include the beautiful Naini Lake for boating, Naina Devi Temple, Snow View Point, Mall Road for shopping, and nearby attractions like Bhimtal, Sattal, and Naukuchiatal lakes.</p>
-                    
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Scenic boat rides on the pristine Naini Lake</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Panoramic mountain views from Snow View Point and Tiffin Top</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Colonial charm along Mall Road with shopping and dining options</span>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <a href="packages.html#nainital" class="btn">View Nainital Packages</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Goa -->
-            <div id="goa" class="destination-detail animate-on-scroll">
-                <div class="destination-detail-image">
-                    <img src="images/goa-large.jpg" alt="Beaches of Goa">
-                </div>
-                <div class="destination-detail-content">
-                    <h2>Goa</h2>
-                    <p>India's smallest state is also one of its most popular tourist destinations. With its pristine beaches, Portuguese colonial architecture, and vibrant nightlife, Goa offers a unique blend of Indian and Western cultures.</p>
-                    
-                    <div class="destination-facts">
-                        <h3>Quick Facts</h3>
-                        <div class="fact-list">
-                            <div class="destination-highlight">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Western coastal state</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-thermometer-half"></i>
-                                <span>Best Time: November - February</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-plane"></i>
-                                <span>International Airport at Dabolim</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-language"></i>
-                                <span>Languages: Konkani, English</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>Goa is divided into North and South Goa, each offering different experiences. North Goa is known for its lively beaches like Baga and Calangute, while South Goa offers more serene and less crowded beaches like Palolem and Agonda.</p>
-                    
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Beautiful beaches with golden sands and water sports</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Portuguese-influenced architecture and historic churches</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Vibrant nightlife and seafood cuisine</span>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <a href="packages.html#goa" class="btn">View Goa Packages</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Ad Space -->
-            <div class="ad-container">
-                <p>Space reserved for Google AdSense</p>
-            </div>
-            
-            <!-- Kerala -->
-            <div id="kerala" class="destination-detail animate-on-scroll">
-                <div class="destination-detail-image">
-                    <img src="images/kerala-large.jpg" alt="Kerala Backwaters">
-                </div>
-                <div class="destination-detail-content">
-                    <h2>Kerala</h2>
-                    <p>Known as "God's Own Country," Kerala is famous for its emerald backwaters, lush hill stations, pristine beaches, and Ayurvedic traditions. Located on the Malabar Coast, it offers a serene escape into nature's paradise.</p>
-                    
-                    <div class="destination-facts">
-                        <h3>Quick Facts</h3>
-                        <div class="fact-list">
-                            <div class="destination-highlight">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Southwestern coastal state</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-thermometer-half"></i>
-                                <span>Best Time: September - March</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-plane"></i>
-                                <span>International Airports at Kochi, Thiruvananthapuram, and Kozhikode</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-language"></i>
-                                <span>Language: Malayalam</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>Kerala's major attractions include the backwaters of Alleppey and Kumarakom, hill stations like Munnar and Wayanad, beaches of Kovalam and Varkala, and wildlife sanctuaries like Periyar and Silent Valley.</p>
-                    
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Serene backwater cruises on traditional houseboats</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Lush tea plantations and spice gardens</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Traditional Ayurvedic wellness treatments</span>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <a href="packages.html#kerala" class="btn">View Kerala Packages</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Shimla -->
-            <div id="shimla" class="destination-detail animate-on-scroll">
-                <div class="destination-detail-image">
-                    <img src="images/shimla-large.jpg" alt="Shimla Hill Station">
-                </div>
-                <div class="destination-detail-content">
-                    <h2>Shimla, Himachal Pradesh</h2>
-                    <p>The former summer capital of British India, Shimla is a picturesque hill station nestled in the Himalayan foothills. With its colonial architecture, panoramic mountain views, and pleasant climate, it remains one of India's most popular mountain retreats.</p>
-                    
-                    <div class="destination-facts">
-                        <h3>Quick Facts</h3>
-                        <div class="fact-list">
-                            <div class="destination-highlight">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Capital of Himachal Pradesh</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-thermometer-half"></i>
-                                <span>Best Time: March - June & October - December</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-plane"></i>
-                                <span>Shimla Airport at Jubbarhatti (22 km)</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-language"></i>
-                                <span>Languages: Hindi, Pahari</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>Major attractions include the Ridge, Mall Road, Christ Church, Jakhu Temple, Viceregal Lodge, and the UNESCO World Heritage Kalka-Shimla toy train journey. Nearby destinations like Kufri offer winter sports and year-round activities.</p>
-                    
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Colonial-era architecture and heritage buildings</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Scenic mountain vistas and pine-covered hills</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Historic toy train ride through picturesque landscapes</span>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <a href="packages.html#shimla" class="btn">View Shimla Packages</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Manali -->
-            <div id="manali" class="destination-detail animate-on-scroll">
-                <div class="destination-detail-image">
-                    <img src="images/manali-large.jpg" alt="Manali Mountain Resort">
-                </div>
-                <div class="destination-detail-content">
-                    <h2>Manali, Himachal Pradesh</h2>
-                    <p>Nestled in the Beas River Valley, Manali is a stunning hill station that combines natural beauty with adventure opportunities. With snow-capped mountains, lush forests, and gushing rivers, it's a paradise for nature lovers and thrill-seekers alike.</p>
-                    
-                    <div class="destination-facts">
-                        <h3>Quick Facts</h3>
-                        <div class="fact-list">
-                            <div class="destination-highlight">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Himachal Pradesh</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-thermometer-half"></i>
-                                <span>Best Time: October - June</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-plane"></i>
-                                <span>Nearest Airport: Bhuntar (50 km)</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-language"></i>
-                                <span>Languages: Hindi, Pahari</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>Popular attractions include Solang Valley for adventure sports, Hadimba Temple, Rohtang Pass for stunning mountain views, Old Manali for its bohemian atmosphere, and Vashisht Hot Springs. The region is also famous for its apple orchards and Kullu Valley nearby.</p>
-                    
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Thrilling adventure sports including paragliding and skiing</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Snow-covered mountain passes and stunning valley views</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Blend of Himalayan culture and vibrant tourist atmosphere</span>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <a href="packages.html#manali" class="btn">View Manali Packages</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Jaipur -->
-            <div id="jaipur" class="destination-detail animate-on-scroll">
-                <div class="destination-detail-image">
-                    <img src="images/jaipur-large.jpg" alt="Hawa Mahal, Jaipur">
-                </div>
-                <div class="destination-detail-content">
-                    <h2>Jaipur, Rajasthan</h2>
-                    <p>Known as the "Pink City," Jaipur is famous for its distinctive terracotta-colored buildings, magnificent palaces, and rich cultural heritage. As the capital of Rajasthan, it forms an important part of India's popular Golden Triangle tourist circuit.</p>
-                    
-                    <div class="destination-facts">
-                        <h3>Quick Facts</h3>
-                        <div class="fact-list">
-                            <div class="destination-highlight">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Capital of Rajasthan</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-thermometer-half"></i>
-                                <span>Best Time: October - March</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-plane"></i>
-                                <span>International Airport</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-language"></i>
-                                <span>Languages: Hindi, Rajasthani</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>Top attractions include the magnificent Amber Fort, City Palace, Hawa Mahal (Palace of Winds), Jantar Mantar observatory, and the vibrant bazaars of the old city.</p>
-                    
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Magnificent palaces and forts showcasing Rajput architecture</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Rich cultural experiences and traditional Rajasthani folk performances</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Colorful markets selling textiles, jewelry, and handicrafts</span>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <a href="packages.html#jaipur" class="btn">View Jaipur Packages</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- International Destinations Header -->
-            <h2 class="section-title" style="text-align: center; margin: 30px 0;">International Destinations</h2>
-            <p style="text-align: center; margin-bottom: 40px;">Explore exciting international destinations with our curated travel experiences</p>
-            <div id="thailand" class="destination-detail animate-on-scroll">
-                <div class="destination-detail-image">
-                    <img src="images/thailand-large.jpg" alt="Thailand Beaches and Temples">
-                </div>
-                <div class="destination-detail-content">
-                    <h2>Thailand</h2>
-                    <p>Known as the "Land of Smiles," Thailand offers a perfect blend of stunning beaches, ancient temples, vibrant cities, and delicious cuisine. It's a versatile destination that caters to all types of travelers, from luxury seekers to budget backpackers.</p>
-                    
-                    <div class="destination-facts">
-                        <h3>Quick Facts</h3>
-                        <div class="fact-list">
-                            <div class="destination-highlight">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Southeast Asia</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-thermometer-half"></i>
-                                <span>Best Time: November - February</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-plane"></i>
-                                <span>International Airports at Bangkok, Phuket, etc.</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-language"></i>
-                                <span>Language: Thai (English widely spoken in tourist areas)</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>Major attractions include Bangkok's Grand Palace and floating markets, the historic city of Ayutthaya, pristine beaches of Phuket, Krabi, and Koh Samui, cultural experiences in Chiang Mai, and natural wonders like Phi Phi Islands and Khao Sok National Park.</p>
-                    
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Pristine beaches and tropical island paradises</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Ancient temples and rich cultural heritage</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>World-famous cuisine and vibrant street food scene</span>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <a href="packages.html#thailand" class="btn">View Thailand Packages</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Dubai -->
-            <div id="dubai" class="destination-detail animate-on-scroll">
-                <div class="destination-detail-image">
-                    <img src="images/dubai-large.jpg" alt="Dubai Skyline">
-                </div>
-                <div class="destination-detail-content">
-                    <h2>Dubai, UAE</h2>
-                    <p>A city of superlatives, Dubai is known for its ultra-modern architecture, luxury shopping, and vibrant nightlife. This futuristic city rising from the Arabian desert has transformed from a humble fishing village to a global metropolis in just a few decades.</p>
-                    
-                    <div class="destination-facts">
-                        <h3>Quick Facts</h3>
-                        <div class="fact-list">
-                            <div class="destination-highlight">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>United Arab Emirates</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-thermometer-half"></i>
-                                <span>Best Time: November - April</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-plane"></i>
-                                <span>Dubai International Airport</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-language"></i>
-                                <span>Languages: Arabic, English widely spoken</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>Must-visit attractions include the Burj Khalifa (world's tallest building), Palm Jumeirah, Dubai Mall with its massive aquarium, desert safari experiences, Burj Al Arab, Dubai Marina, and the historic Al Fahidi district to glimpse Dubai's past.</p>
-                    
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Record-breaking architecture and engineering marvels</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Luxury shopping, dining, and accommodation experiences</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Desert adventures and cultural experiences</span>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <a href="packages.html#dubai" class="btn">View Dubai Packages</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Ad Space -->
-            <div class="ad-container">
-                <p>Space reserved for Google AdSense</p>
-            </div>
-            
-            <!-- Australia -->
-            <div id="australia" class="destination-detail animate-on-scroll">
-                <div class="destination-detail-image">
-                    <img src="images/australia-large.jpg" alt="Sydney Opera House">
-                </div>
-                <div class="destination-detail-content">
-                    <h2>Australia</h2>
-                    <p>Australia offers an incredible diversity of experiences - from iconic cities and world-class beaches to ancient rainforests and the vast outback. This island continent combines natural wonders, unique wildlife, and a relaxed, multicultural atmosphere.</p>
-                    
-                    <div class="destination-facts">
-                        <h3>Quick Facts</h3>
-                        <div class="fact-list">
-                            <div class="destination-highlight">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Oceania</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-thermometer-half"></i>
-                                <span>Best Time: September - November & March - May</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-plane"></i>
-                                <span>International Airports in Sydney, Melbourne, Brisbane, etc.</span>
-                            </div>
-                            <div class="destination-highlight">
-                                <i class="fas fa-language"></i>
-                                <span>Language: English</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>Top attractions include Sydney's Opera House and Harbor Bridge, the Great Barrier Reef, Melbourne's cultural scene, the Twelve Apostles along the Great Ocean Road, Uluru (Ayers Rock), the Daintree Rainforest, and wildlife experiences with koalas, kangaroos, and more.</p>
-                    
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Stunning natural landscapes and unique wildlife</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Iconic cities with world-class dining and cultural experiences</span>
-                    </div>
-                    <div class="destination-highlight">
-                        <i class="fas fa-star"></i>
-                        <span>Beautiful beaches and outdoor adventure opportunities</span>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <a href="packages.html#australia" class="btn">View Australia Packages</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Call to Action -->
-    <section class="cta" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/cta-bg.jpg'); background-size: cover; background-position: center; padding: 100px 0; text-align: center; color: white;">
-        <div class="container">
-            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to Experience These Amazing Destinations?</h2>
-            <p style="font-size: 1.2rem; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;">Let us help you plan the perfect Indian adventure with our customized travel packages.</p>
-            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-                <a href="packages.html" class="btn">View Packages</a>
-                <a href="contact.html" class="btn btn-secondary">Contact Us</a>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-container">
-            <div class="footer-company">
-                <h3>WeCan Fly</h3>
-                <p>Providing exceptional travel experiences across India since 2020. Our mission is to help travelers discover the beauty and diversity of India.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="destinations.html">Destinations</a></li>
-                    <li><a href="packages.html">Packages</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Popular Destinations</h3>
-                <ul>
-                    <li><a href="destinations.html#rishikesh">Rishikesh</a></li>
-                    <li><a href="destinations.html#nainital">Nainital</a></li>
-                    <li><a href="destinations.html#shimla">Shimla</a></li>
-                    <li><a href="destinations.html#manali">Manali</a></li>
-                    <li><a href="destinations.html#jaipur">Jaipur</a></li>
-                    <li><a href="destinations.html#goa">Goa</a></li>
-                    <li><a href="destinations.html#kerala">Kerala</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Contact</h3>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> 414, 4th Floor, A Wing, Mayuresh Trade Centre, Behind Mayuresh Hospital, Vashi-Turbhe Road, APMC Fruits & Vegetable Market, Sector 19A, Turbhe, Navi Mumbai, Maharashtra 400703</li>
-                    <li><i class="fas fa-phone"></i> +91 70455 53717</li>
-                    <li><i class="fas fa-envelope"></i> info@wecanfly.com</li>
-                    <li><a href="https://wa.me/917045553717"><i class="fab fa-whatsapp"></i> WhatsApp Us</a></li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="copyright">
-            <div class="container">
-                <p>&copy; 2025 WeCan Fly. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
-            </div>
-        </div>
-    </footer>
-    
-    <!-- Custom JavaScript -->
-    <script src="js/main.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png?v=2" width="770" height="295" alt="WeCanFlai, home"></a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="destinations.html" aria-current="page">Destinations</a>
+      <a href="packages.html">Trips</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn" href="https://wa.me/917045553717">WhatsApp us</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page split"><div class="wrap"><h1>Ten destinations, and when to go</h1><p class="lede">Seven in India, with our strongest routes in Uttarakhand and Himachal Pradesh, and three abroad.</p></div></section>
+<section class="guide"><div class="wrap">
+  <nav class="toc" aria-label="Destinations on this page"><p>India</p>
+    <a href="#rishikesh" class="on">Rishikesh</a>
+    <a href="#nainital">Nainital</a>
+    <a href="#shimla">Shimla</a>
+    <a href="#manali">Manali</a>
+    <a href="#jaipur">Jaipur</a>
+    <a href="#goa">Goa</a>
+    <a href="#kerala">Kerala</a>
+    <p>Abroad</p>
+    <a href="#thailand">Thailand</a>
+    <a href="#dubai">Dubai</a>
+    <a href="#australia">Australia</a>
+  </nav>
+  <div>
+    <span id="uttarakhand"></span><article class="place" id="rishikesh">
+      <div class="f"><img src="images/photos/rishikesh-800.webp" srcset="images/photos/rishikesh-800.webp 800w, images/photos/rishikesh-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 75vw" width="1600" height="1200" alt="Rishikesh on the bank of the Ganges" fetchpriority="high" decoding="async"></div>
+      <div class="t">
+        <div><h2>Rishikesh</h2><p class="area">Uttarakhand</p><p class="say">Yoga, rafting and evening aarti on the Ganges.</p><p>Rishikesh calls itself the yoga capital of the world. Mornings go to ashrams and yoga classes, afternoons to rafting or bungee jumping, and evenings to the Ganga Aarti at Triveni Ghat. Laxman Jhula and Ram Jhula are the two suspension bridges everyone comes to see.</p>
+          <div class="row"><a class="btn" href="packages.html#rishikesh-adventure">Rishikesh Yoga &amp; Adventure <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+        <div><dl class="facts"><dt>Go in</dt><dd>September to April</dd><dt>Airport</dt><dd>Dehradun, 35 km</dd><dt>Language</dt><dd>Hindi, Garhwali</dd></dl>
+          <ul class="ticks" style="margin-top:1rem"><li>Ganga Aarti at Triveni Ghat</li><li>White water rafting</li><li>Yoga and meditation retreats</li></ul></div>
+      </div>
+    </article>
+    <article class="place" id="nainital">
+      <div class="f"><img src="images/photos/nainital-800.webp" srcset="images/photos/nainital-800.webp 800w, images/photos/nainital-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 75vw" width="1600" height="1278" alt="Naini Lake with Nainital town and hills around it" loading="lazy" decoding="async"></div>
+      <div class="t">
+        <div><h2>Nainital</h2><p class="area">Uttarakhand</p><p class="say">A hill town wrapped around a lake.</p><p>Nainital sits in the Kumaon foothills around Naini Lake. Take a boat out, walk Mall Road, visit Naina Devi Temple, and go up to Snow View Point for the mountains. Bhimtal, Sattal and Naukuchiatal are three more lakes close by.</p>
+          <div class="row"><a class="btn" href="packages.html#uttarakhand-group">Complete Uttarakhand <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+        <div><dl class="facts"><dt>Go in</dt><dd>March to June, September to November</dd><dt>Airport</dt><dd>Pantnagar, 65 km</dd><dt>Language</dt><dd>Hindi, Kumaoni</dd></dl>
+          <ul class="ticks" style="margin-top:1rem"><li>Boating on Naini Lake</li><li>Snow View Point and Tiffin Top</li><li>Mall Road shops and cafes</li></ul></div>
+      </div>
+    </article>
+    <span id="himachal"></span><article class="place" id="shimla">
+      <div class="f"><img src="images/photos/shimla-800.webp" srcset="images/photos/shimla-800.webp 800w, images/photos/shimla-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 75vw" width="1600" height="1200" alt="Shimla on its ridge in the Himalayan foothills" loading="lazy" decoding="async"></div>
+      <div class="t">
+        <div><h2>Shimla</h2><p class="area">Himachal Pradesh</p><p class="say">The old summer capital, reached by toy train.</p><p>Shimla was the summer capital of British India and still looks it: Christ Church on the Ridge, Viceregal Lodge, Mall Road. The Kalka-Shimla toy train is a UNESCO World Heritage railway. Kufri, nearby, has winter sports.</p>
+          <div class="row"><a class="btn" href="packages.html#shimla-manali">Shimla-Manali Adventure <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+        <div><dl class="facts"><dt>Go in</dt><dd>March to June, October to December</dd><dt>Airport</dt><dd>Shimla (Jubbarhatti), 22 km</dd><dt>Language</dt><dd>Hindi, Pahari</dd></dl>
+          <ul class="ticks" style="margin-top:1rem"><li>The Ridge and Christ Church</li><li>Kalka-Shimla toy train</li><li>Jakhu Temple</li></ul></div>
+      </div>
+    </article>
+    <article class="place" id="manali">
+      <div class="f"><img src="images/photos/manali-800.webp" srcset="images/photos/manali-800.webp 800w, images/photos/manali-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 75vw" width="1600" height="1066" alt="Snow and mountains near Manali" loading="lazy" decoding="async"></div>
+      <div class="t">
+        <div><h2>Manali</h2><p class="area">Himachal Pradesh</p><p class="say">Snow, apple orchards and the road to Rohtang.</p><p>Manali lies in the Beas river valley under snow peaks. Go paragliding or skiing at Solang Valley, see Hadimba Temple, soak in the Vashisht hot springs, and drive up to Rohtang Pass when it is open.</p>
+          <div class="row"><a class="btn" href="packages.html#shimla-manali">Shimla-Manali Adventure <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+        <div><dl class="facts"><dt>Go in</dt><dd>October to June</dd><dt>Airport</dt><dd>Bhuntar, 50 km</dd><dt>Language</dt><dd>Hindi, Pahari</dd></dl>
+          <ul class="ticks" style="margin-top:1rem"><li>Solang Valley</li><li>Rohtang Pass</li><li>Hadimba Temple and Old Manali</li></ul></div>
+      </div>
+    </article>
+    <article class="place" id="jaipur">
+      <div class="f"><img src="images/photos/jaipur-800.webp" srcset="images/photos/jaipur-800.webp 800w, images/photos/jaipur-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 75vw" width="1600" height="1200" alt="The pink sandstone front of Hawa Mahal in Jaipur" loading="lazy" decoding="async"></div>
+      <div class="t">
+        <div><h2>Jaipur</h2><p class="area">Rajasthan</p><p class="say">The Pink City, its forts and its bazaars.</p><p>Jaipur is the capital of Rajasthan and one corner of the Golden Triangle with Delhi and Agra. See Amber Fort, City Palace, Hawa Mahal and the Jantar Mantar observatory, then shop the old city for textiles and jewellery.</p>
+          <div class="row"><a class="btn" href="packages.html#golden-triangle">Golden Triangle <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+        <div><dl class="facts"><dt>Go in</dt><dd>October to March</dd><dt>Airport</dt><dd>Jaipur International</dd><dt>Language</dt><dd>Hindi, Rajasthani</dd></dl>
+          <ul class="ticks" style="margin-top:1rem"><li>Amber Fort</li><li>Hawa Mahal</li><li>Old city bazaars</li></ul></div>
+      </div>
+    </article>
+    <article class="place" id="goa">
+      <div class="f"><img src="images/photos/goa-800.webp" srcset="images/photos/goa-800.webp 800w, images/photos/goa-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 75vw" width="1600" height="1066" alt="Palm-lined beach in Goa" loading="lazy" decoding="async"></div>
+      <div class="t">
+        <div><h2>Goa</h2><p class="area">West coast</p><p class="say">Busy beaches north, quiet ones south.</p><p>India’s smallest state has two sides. North Goa has the lively beaches, Baga and Calangute. South Goa has quieter ones, Palolem and Agonda. In between are Portuguese-era churches and a lot of good seafood.</p>
+          <div class="row"><a class="btn" href="contact.html?trip=Goa">Ask for a Goa trip <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+        <div><dl class="facts"><dt>Go in</dt><dd>November to February</dd><dt>Airport</dt><dd>Dabolim International</dd><dt>Language</dt><dd>Konkani, English</dd></dl>
+          <ul class="ticks" style="margin-top:1rem"><li>Palolem and Agonda</li><li>Baga and Calangute</li><li>Portuguese-era churches</li></ul></div>
+      </div>
+    </article>
+    <article class="place" id="kerala">
+      <div class="f"><img src="images/photos/kerala-800.webp" srcset="images/photos/kerala-800.webp 800w, images/photos/kerala-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 75vw" width="1600" height="1066" alt="A houseboat on the Kerala backwaters" loading="lazy" decoding="async"></div>
+      <div class="t">
+        <div><h2>Kerala</h2><p class="area">Southwest coast</p><p class="say">Houseboats, tea hills and Ayurveda.</p><p>Spend a night on a houseboat in the backwaters of Alleppey or Kumarakom, then head up to the tea hills of Munnar or Wayanad. Kovalam and Varkala have the beaches. Periyar and Silent Valley have the wildlife.</p>
+          <div class="row"><a class="btn" href="contact.html?trip=Kerala">Ask for a Kerala trip <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+        <div><dl class="facts"><dt>Go in</dt><dd>September to March</dd><dt>Airport</dt><dd>Kochi, Thiruvananthapuram, Kozhikode</dd><dt>Language</dt><dd>Malayalam</dd></dl>
+          <ul class="ticks" style="margin-top:1rem"><li>Alleppey backwaters</li><li>Munnar tea hills</li><li>Ayurvedic treatments</li></ul></div>
+      </div>
+    </article>
+    <span id="international"></span><article class="place" id="thailand">
+      <div class="f"><img src="images/photos/thailand-800.webp" srcset="images/photos/thailand-800.webp 800w, images/photos/thailand-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 75vw" width="1600" height="1012" alt="Longtail boats and limestone cliffs in Thailand" loading="lazy" decoding="async"></div>
+      <div class="t">
+        <div><h2>Thailand</h2><p class="area">Southeast Asia</p><p class="say">Islands, temples and street food.</p><p>Start with Bangkok’s Grand Palace and floating markets, then choose your coast: Phuket, Krabi or Koh Samui. Chiang Mai and the old city of Ayutthaya are there for temples, and the Phi Phi Islands for the water.</p>
+          <div class="row"><a class="btn" href="packages.html#thailand-group">Thailand Group Adventure <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+        <div><dl class="facts"><dt>Go in</dt><dd>November to February</dd><dt>Airport</dt><dd>Bangkok, Phuket</dd><dt>Language</dt><dd>Thai, English in tourist areas</dd></dl>
+          <ul class="ticks" style="margin-top:1rem"><li>Phi Phi Islands</li><li>Grand Palace, Bangkok</li><li>Chiang Mai</li></ul></div>
+      </div>
+    </article>
+    <article class="place" id="dubai">
+      <div class="f"><img src="images/photos/dubai-800.webp" srcset="images/photos/dubai-800.webp 800w, images/photos/dubai-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 75vw" width="1600" height="1200" alt="The Dubai skyline with the Burj Khalifa" loading="lazy" decoding="async"></div>
+      <div class="t">
+        <div><h2>Dubai</h2><p class="area">United Arab Emirates</p><p class="say">The Burj Khalifa in the morning, dunes by evening.</p><p>Go up the Burj Khalifa, the tallest building in the world, see the aquarium in Dubai Mall, and spend an evening in the desert. The Al Fahidi district shows what the city was before the towers.</p>
+          <div class="row"><a class="btn" href="packages.html#dubai-luxury">Dubai Luxury Experience <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+        <div><dl class="facts"><dt>Go in</dt><dd>November to April</dd><dt>Airport</dt><dd>Dubai International</dd><dt>Language</dt><dd>Arabic, English widely spoken</dd></dl>
+          <ul class="ticks" style="margin-top:1rem"><li>Burj Khalifa</li><li>Desert safari</li><li>Al Fahidi district</li></ul></div>
+      </div>
+    </article>
+    <article class="place" id="australia">
+      <div class="f"><img src="images/photos/australia-800.webp" srcset="images/photos/australia-800.webp 800w, images/photos/australia-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 75vw" width="1600" height="1066" alt="Sydney Opera House on the harbour" loading="lazy" decoding="async"></div>
+      <div class="t">
+        <div><h2>Australia</h2><p class="area">Oceania</p><p class="say">Sydney, Melbourne and the reef.</p><p>Two cities, one reef and a lot of coast. See the Opera House and Harbour Bridge in Sydney, Melbourne, the Twelve Apostles on the Great Ocean Road and the Great Barrier Reef. Uluru and the Daintree Rainforest take longer, and are worth it.</p>
+          <div class="row"><a class="btn" href="packages.html#australia-premium">Australia Premium Tour <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+        <div><dl class="facts"><dt>Go in</dt><dd>September to November, March to May</dd><dt>Airport</dt><dd>Sydney, Melbourne, Brisbane</dd><dt>Language</dt><dd>English</dd></dl>
+          <ul class="ticks" style="margin-top:1rem"><li>Great Barrier Reef</li><li>Sydney Harbour</li><li>Great Ocean Road</li></ul></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+<section class="close">
+  <img src="images/photos/desert-800.webp" srcset="images/photos/desert-800.webp 800w, images/photos/desert-1600.webp 1600w" sizes="100vw" width="1600" height="1066" alt="" loading="lazy" decoding="async">
+  <div class="wrap"><h2>Can’t choose between two?</h2><p>Tell us how many days you have. We will say what fits and what to leave for next time.</p><div class="row"><a class="btn light" href="contact.html">Ask us <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo.png?v=2" width="770" height="295" alt="WeCanFlai, home" loading="lazy"></a>
+        <p>Travel India, live free. Trips across India and abroad, planned in Navi Mumbai since 2020.</p>
+      </div>
+      <nav aria-label="Footer"><h2>Pages</h2><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Trips</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></nav>
+      <nav aria-label="Destinations"><h2>Destinations</h2><ul class="two-col">
+        <li><a href="destinations.html#rishikesh">Rishikesh</a></li>
+        <li><a href="destinations.html#nainital">Nainital</a></li>
+        <li><a href="destinations.html#shimla">Shimla</a></li>
+        <li><a href="destinations.html#manali">Manali</a></li>
+        <li><a href="destinations.html#jaipur">Jaipur</a></li>
+        <li><a href="destinations.html#goa">Goa</a></li>
+        <li><a href="destinations.html#kerala">Kerala</a></li>
+        <li><a href="destinations.html#thailand">Thailand</a></li>
+        <li><a href="destinations.html#dubai">Dubai</a></li>
+        <li><a href="destinations.html#australia">Australia</a></li>
+      </ul></nav>
+      <div><h2>Contact</h2>
+        <address>414, 4th Floor, A Wing, Mayuresh Trade Centre, behind Mayuresh Hospital, Vashi-Turbhe Road, Sector 19A, Turbhe, Navi Mumbai 400703</address>
+        <ul>
+          <li><a href="tel:+917045553717">+91 70455 53717</a></li>
+          <li><a href="mailto:info@wecanfly.com">info@wecanfly.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="end"><p>&copy; 2026 WeCanFlai. All rights reserved.</p><p><a href="credits.html">Photo credits</a></p></div>
+  </div>
+</footer>
 </body>
 </html>

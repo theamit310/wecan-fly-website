@@ -1,524 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact WeCan Fly for all your India travel needs. Get in touch with our travel experts to plan your perfect Indian adventure.">
-    <meta name="keywords" content="contact WeCan Fly, India travel inquiry, tourism company contact, travel booking India">
-    
-    <title>Contact Us - WeCan Fly</title>
-    
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <style>
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 30px;
-        }
-        
-        .contact-icon {
-            background-color: var(--primary-color);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 20px;
-            flex-shrink: 0;
-        }
-        
-        .contact-icon i {
-            font-size: 1.5rem;
-        }
-        
-        .contact-info h3 {
-            margin-bottom: 5px;
-            font-size: 1.2rem;
-        }
-        
-        .contact-info p, .contact-info a {
-            color: #555;
-        }
-        
-        .contact-info a:hover {
-            color: var(--primary-color);
-        }
-        
-        .error-message {
-            color: #f44336;
-            font-size: 0.85rem;
-            margin-top: 5px;
-        }
-        
-        .form-group input.error,
-        .form-group textarea.error,
-        .form-group select.error {
-            border-color: #f44336;
-        }
-        
-        .success-message {
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            padding: 15px;
-            border-radius: 4px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        
-        .faq-container {
-            margin-top: 40px;
-        }
-        
-        .faq-item {
-            background-color: white;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
-            overflow: hidden;
-        }
-        
-        .faq-question {
-            padding: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .faq-question i {
-            transition: transform 0.3s ease;
-        }
-        
-        .faq-answer {
-            padding: 0 20px;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease, padding 0.3s ease;
-        }
-        
-        .faq-item.active .faq-question i {
-            transform: rotate(180deg);
-        }
-        
-        .faq-item.active .faq-answer {
-            padding: 0 20px 20px;
-            max-height: 300px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact us | WeCanFlai</title>
+  <meta name="description" content="Call, WhatsApp or email WeCanFlai in Turbhe, Navi Mumbai. Open Monday to Friday 9 to 6 and Saturday 10 to 4.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Contact us | WeCanFlai">
+  <meta property="og:description" content="Call, WhatsApp or email WeCanFlai in Turbhe, Navi Mumbai. Open Monday to Friday 9 to 6 and Saturday 10 to 4.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WeCanFlai">
+  <meta property="og:image" content="images/share.jpg">
+  <link rel="icon" href="images/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="images/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="css/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script src="js/main.js?v=2" defer></script>
 </head>
 <body>
-    <!-- Header Section -->
-    <header>
-        <div class="container nav-container">
-            <div class="logo">
-                <img src="images/logo.png" alt="WeCan Fly Logo">
-                <div>
-                    <h1>WeCan Fly</h1>
-                    <span>Travel India, Live Free</span>
-                </div>
-            </div>
-            
-            <button class="hamburger" aria-label="Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="destinations.html">Destinations</a></li>
-                    <li><a href="packages.html">Packages</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html" class="active">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    
-    <!-- Page Banner -->
-    <section class="page-banner" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/contact-banner.jpg');">
-        <div class="banner-content">
-            <h1>Contact Us</h1>
-            <p>Get in touch with our travel experts to plan your perfect Indian adventure</p>
-        </div>
-    </section>
-    
-    <!-- Contact Information Section -->
-    <section class="contact-details">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-flex" style="display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 50px;">
-                <div class="contact-left" style="flex: 1; min-width: 300px;">
-                    <p>We're here to help you plan your perfect Indian adventure. Whether you have questions about our packages, need a custom itinerary, or want to discuss travel requirements, our team is ready to assist you.</p>
-                    
-                    <div class="contact-items">
-                        <div class="contact-item animate-on-scroll">
-                            <div class="contact-icon">
-                                <i class="fas fa-map-marker-alt"></i>
-                            </div>
-                            <div class="contact-info">
-                                <h3>Our Office</h3>
-                                <p>414, 4th Floor, A Wing, Mayuresh Trade Centre<br>Behind Mayuresh Hospital, Vashi-Turbhe Road<br>APMC Fruits & Vegetable Market, Sector 19A<br>Turbhe, Navi Mumbai, Maharashtra 400703</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item animate-on-scroll">
-                            <div class="contact-icon">
-                                <i class="fas fa-phone-alt"></i>
-                            </div>
-                            <div class="contact-info">
-                                <h3>Phone</h3>
-                                <p><a href="tel:+917045553717">+91 70455 53717</a> (General Inquiries & Booking Support)</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item animate-on-scroll">
-                            <div class="contact-icon">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div class="contact-info">
-                                <h3>Email</h3>
-                                <p><a href="mailto:info@wecanfly.com">info@wecanfly.com</a> (General Inquiries)<br>
-                                <a href="mailto:bookings@wecanfly.com">bookings@wecanfly.com</a> (Bookings)</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item animate-on-scroll">
-                            <div class="contact-icon">
-                                <i class="fas fa-clock"></i>
-                            </div>
-                            <div class="contact-info">
-                                <h3>Business Hours</h3>
-                                <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
-                                Saturday: 10:00 AM - 4:00 PM<br>
-                                Sunday: Closed</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-item animate-on-scroll">
-                            <div class="contact-icon">
-                                <i class="fab fa-whatsapp"></i>
-                            </div>
-                            <div class="contact-info">
-                                <h3>WhatsApp</h3>
-                                <p><a href="https://wa.me/919876543210">+91 98765 43210</a><br>
-                                Available for quick responses during business hours</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="social-contact" style="margin-top: 30px;">
-                        <h3>Connect With Us</h3>
-                        <div style="display: flex; gap: 15px; margin-top: 10px;">
-                            <a href="#" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background-color: #3b5998; color: white;" aria-label="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="#" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background-color: #1da1f2; color: white;" aria-label="Twitter">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                            <a href="#" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background-color: #c32aa3; color: white;" aria-label="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="#" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background-color: #0a66c2; color: white;" aria-label="LinkedIn">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="contact-right" style="flex: 1; min-width: 300px;">
-                    <div class="contact-form animate-on-scroll">
-                        <h3>Send Us a Message</h3>
-                        <form id="contact-form">
-                            <div class="form-group">
-                                <label for="name">Full Name *</label>
-                                <input type="text" id="name" name="name" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="email">Email Address *</label>
-                                <input type="email" id="email" name="email" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone" name="phone">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="subject">Subject *</label>
-                                <select id="subject" name="subject" required>
-                                    <option value="">-- Select a Subject --</option>
-                                    <option value="general">General Inquiry</option>
-                                    <option value="booking">Booking Information</option>
-                                    <option value="custom">Custom Tour Request</option>
-                                    <option value="feedback">Feedback</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="message">Your Message *</label>
-                                <textarea id="message" name="message" rows="5" required></textarea>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label>
-                                    <input type="checkbox" name="newsletter" checked>
-                                    Subscribe to our newsletter for travel deals and updates
-                                </label>
-                            </div>
-                            
-                            <button type="submit" class="btn">Send Message</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Ad Space -->
-            <div class="ad-container">
-                <p>Space reserved for Google AdSense</p>
-            </div>
-            
-            <!-- Map Section -->
-            <h2 class="section-title">Our Location</h2>
-            <div class="map animate-on-scroll">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.6261798781007!2d77.2104448763416!3d28.63050318434644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd37b741d057%3A0xcdee88e47393c3f1!2sConnaught%20Place%2C%20New%20Delhi%2C%20Delhi%20110001!5e0!3m2!1sen!2sin!4v1708426335988!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-            
-            <!-- FAQs Section -->
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <div class="faq-container animate-on-scroll">
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>What payment methods do you accept?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>We accept various payment methods including credit/debit cards (Visa, MasterCard, American Express), bank transfers, PayPal, and for Indian customers, we also accept UPI payments. For tour packages, we typically require a 25% deposit to confirm your booking, with the balance due 30 days before your trip begins.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>How far in advance should I book my trip?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>For the best experience and availability, we recommend booking at least 2-3 months in advance, especially for travel during peak tourist seasons (October-March). However, we do accommodate last-minute bookings whenever possible, subject to availability of accommodations and services.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>What is your cancellation policy?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Our standard cancellation policy offers:
-                        <br>- Full refund minus processing fee for cancellations 30+ days before the trip
-                        <br>- 75% refund for cancellations 21-30 days before the trip
-                        <br>- 50% refund for cancellations 14-20 days before the trip
-                        <br>- No refund for cancellations less than 14 days before the trip
-                        <br>We also offer a flexible booking option with additional fee that allows for more generous cancellation terms.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>Can you arrange custom itineraries?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Absolutely! We specialize in creating customized travel experiences tailored to your interests, preferences, and budget. Our travel experts will work with you to design a personalized itinerary that includes the destinations you want to visit, the activities you enjoy, and accommodations that match your comfort level. Contact us with your requirements, and we'll create the perfect travel plan for you.</p>
-                    </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>Do I need a visa to visit India?</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Most foreign nationals require a visa to visit India. E-Visa facilities are available for citizens of many countries, allowing you to apply online. The process typically takes 3-5 business days. We recommend applying for your visa at least one month before your trip. While we don't directly process visa applications, we're happy to provide guidance and the necessary documentation to support your visa application, such as confirmed itineraries and accommodation bookings.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-container">
-            <div class="footer-company">
-                <h3>WeCan Fly</h3>
-                <p>Providing exceptional travel experiences across India since 2020. Our mission is to help travelers discover the beauty and diversity of India.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="destinations.html">Destinations</a></li>
-                    <li><a href="packages.html">Packages</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Popular Destinations</h3>
-                <ul>
-                    <li><a href="destinations.html#jaipur">Jaipur</a></li>
-                    <li><a href="destinations.html#goa">Goa</a></li>
-                    <li><a href="destinations.html#kerala">Kerala</a></li>
-                    <li><a href="destinations.html#agra">Agra</a></li>
-                    <li><a href="destinations.html#ladakh">Leh-Ladakh</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Contact</h3>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> 414, 4th Floor, A Wing, Mayuresh Trade Centre, Behind Mayuresh Hospital, Vashi-Turbhe Road, APMC Fruits & Vegetable Market, Sector 19A, Turbhe, Navi Mumbai, Maharashtra 400703</li>
-                    <li><i class="fas fa-phone"></i> +91 70455 53717</li>
-                    <li><i class="fas fa-envelope"></i> info@wecanfly.com</li>
-                    <li><a href="https://wa.me/917045553717"><i class="fab fa-whatsapp"></i> WhatsApp Us</a></li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="copyright">
-            <div class="container">
-                <p>&copy; 2025 WeCan Fly. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
-            </div>
-        </div>
-    </footer>
-    
-    <!-- Custom JavaScript -->
-    <script src="js/main.js"></script>
-    
-    <script>
-        // FAQ Accordion
-        document.addEventListener('DOMContentLoaded', function() {
-            const faqItems = document.querySelectorAll('.faq-item');
-            
-            faqItems.forEach(item => {
-                const question = item.querySelector('.faq-question');
-                
-                question.addEventListener('click', () => {
-                    item.classList.toggle('active');
-                });
-            });
-            
-            // Form validation and submission
-            const contactForm = document.getElementById('contact-form');
-            
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    let isValid = true;
-                    const name = document.getElementById('name');
-                    const email = document.getElementById('email');
-                    const subject = document.getElementById('subject');
-                    const message = document.getElementById('message');
-                    
-                    // Simple validation
-                    if (!name.value.trim()) {
-                        isValid = false;
-                        showError(name, 'Name is required');
-                    } else {
-                        removeError(name);
-                    }
-                    
-                    if (!email.value.trim()) {
-                        isValid = false;
-                        showError(email, 'Email is required');
-                    } else if (!isValidEmail(email.value.trim())) {
-                        isValid = false;
-                        showError(email, 'Please enter a valid email');
-                    } else {
-                        removeError(email);
-                    }
-                    
-                    if (!subject.value) {
-                        isValid = false;
-                        showError(subject, 'Please select a subject');
-                    } else {
-                        removeError(subject);
-                    }
-                    
-                    if (!message.value.trim()) {
-                        isValid = false;
-                        showError(message, 'Message is required');
-                    } else {
-                        removeError(message);
-                    }
-                    
-                    if (isValid) {
-                        // Show success message
-                        const successMessage = document.createElement('div');
-                        successMessage.className = 'success-message';
-                        successMessage.innerHTML = '<i class="fas fa-check-circle" style="font-size: 1.5rem; margin-right: 10px;"></i> Your message has been sent successfully! We will get back to you soon.';
-                        
-                        contactForm.innerHTML = '';
-                        contactForm.appendChild(successMessage);
-                    }
-                });
-            }
-            
-            function showError(input, message) {
-                const formGroup = input.parentElement;
-                const errorMessage = formGroup.querySelector('.error-message') || document.createElement('div');
-                
-                errorMessage.className = 'error-message';
-                errorMessage.textContent = message;
-                
-                if (!formGroup.querySelector('.error-message')) {
-                    formGroup.appendChild(errorMessage);
-                }
-                
-                input.classList.add('error');
-            }
-            
-            function removeError(input) {
-                const formGroup = input.parentElement;
-                const errorMessage = formGroup.querySelector('.error-message');
-                
-                if (errorMessage) {
-                    formGroup.removeChild(errorMessage);
-                }
-                
-                input.classList.remove('error');
-            }
-            
-            function isValidEmail(email) {
-                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                return regex.test(email);
-            }
-        });
-    </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png?v=2" width="770" height="295" alt="WeCanFlai, home"></a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="packages.html">Trips</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="btn" href="https://wa.me/917045553717">WhatsApp us</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page"><div class="wrap"><h1>Tell us about your trip</h1></div></section>
+<section class="tight"><div class="wrap two">
+  <dl class="reach">
+    <div><dt>Phone and WhatsApp</dt><dd><a href="tel:+917045553717">+91 70455 53717</a></dd><dd><a class="txt" href="https://wa.me/917045553717">Open WhatsApp <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:info@wecanfly.com">info@wecanfly.com</a></dd><dd><a href="mailto:bookings@wecanfly.com">bookings@wecanfly.com</a></dd></div>
+    <div><dt>Hours</dt><dd>Monday to Friday, 9 am to 6 pm</dd><dd>Saturday, 10 am to 4 pm</dd><dd>Closed on Sunday</dd></div>
+    <div><dt>Office</dt><dd>414, 4th Floor, A Wing, Mayuresh Trade Centre<br>Behind Mayuresh Hospital, Vashi-Turbhe Road<br>APMC Fruits &amp; Vegetable Market, Sector 19A<br>Turbhe, Navi Mumbai, Maharashtra 400703</dd><dd><a class="txt" href="https://www.google.com/maps/search/?api=1&amp;query=Mayuresh%20Trade%20Centre%2C%20Sector%2019A%2C%20Turbhe%2C%20Navi%20Mumbai%20400703">Get directions <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></dd></div>
+  </dl>
+  <form class="form" data-enquiry="info@wecanfly.com">
+    <div class="field "><label for="f-name">Your name</label><input id="f-name" aria-describedby="f-name-e" name="name" type="text" autocomplete="name" required><p class="err" id="f-name-e" role="alert"></p></div><div class="field "><label for="f-phone">Phone</label><input id="f-phone" aria-describedby="f-phone-e" name="phone" type="tel" autocomplete="tel" required><p class="err" id="f-phone-e" role="alert"></p></div>
+    <div class="field full"><label for="f-trip">Trip</label><select id="f-trip" aria-describedby="f-trip-e" name="trip"><option value="">Choose a trip</option><option value="Rishikesh Yoga &amp; Adventure">Rishikesh Yoga &amp; Adventure</option><option value="Complete Uttarakhand">Complete Uttarakhand</option><option value="Shimla-Manali Adventure">Shimla-Manali Adventure</option><option value="Golden Triangle">Golden Triangle</option><option value="Thailand Group Adventure">Thailand Group Adventure</option><option value="Dubai Luxury Experience">Dubai Luxury Experience</option><option value="Australia Premium Tour">Australia Premium Tour</option><option value="Something else">Something else</option></select><p class="err" id="f-trip-e" role="alert"></p></div>
+    <div class="field full"><label for="f-notes">What do you have in mind</label><textarea id="f-notes" aria-describedby="f-notes-e" name="notes" required></textarea><p class="err" id="f-notes-e" role="alert"></p></div>
+    <div class="full row"><button class="btn" type="submit" value="whatsapp">Send on WhatsApp <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button><button class="btn line" type="submit" value="email">Send by email</button></div><p class="full done" role="status"></p>
+  </form>
+</div></section>
+<section class="tight"><div class="wrap"><iframe class="mapbox" title="Map of our office in Turbhe, Navi Mumbai" src="https://www.google.com/maps?q=Mayuresh%20Trade%20Centre%2C%20Sector%2019A%2C%20Turbhe%2C%20Navi%20Mumbai%20400703&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
+<section class="pay"><div class="wrap two"><div class="stick"><h2>Booking questions</h2></div><div class="faq">
+  <details open><summary>How do I pay?</summary><div class="in"><p>By credit or debit card (Visa, MasterCard, American Express), bank transfer, PayPal or UPI. We usually ask for a 25% deposit to confirm, with the balance due 30 days before the trip.</p></div></details>
+  <details><summary>How early should I book?</summary><div class="in"><p>Two to three months ahead, especially for October to March. We take last-minute bookings when hotels and transport allow.</p></div></details>
+  <details><summary>What if I cancel?</summary><div class="in"><ul class="bar" aria-label="Refund by days before travel"><li><b>Full refund</b>30 days or more before, minus a processing fee</li><li><b>75% back</b>21 to 30 days before</li><li><b>50% back</b>14 to 20 days before</li><li><b>No refund</b>Under 14 days</li></ul><p style="margin-top:1rem">A flexible booking option with more generous terms is available for an extra fee.</p></div></details>
+  <details><summary>Can you plan a custom trip?</summary><div class="in"><p>Yes. Tell us the places, the activities, the comfort level and the budget, and we will write an itinerary around them.</p></div></details>
+  <details><summary>Do I need a visa for India?</summary><div class="in"><p>Most foreign nationals do. Citizens of many countries can apply for an e-Visa online, which typically takes 3 to 5 business days. Apply at least a month before you travel. We don’t process visas, but we can supply itineraries and hotel bookings to support your application.</p></div></details>
+</div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo.png?v=2" width="770" height="295" alt="WeCanFlai, home" loading="lazy"></a>
+        <p>Travel India, live free. Trips across India and abroad, planned in Navi Mumbai since 2020.</p>
+      </div>
+      <nav aria-label="Footer"><h2>Pages</h2><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Trips</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></nav>
+      <nav aria-label="Destinations"><h2>Destinations</h2><ul class="two-col">
+        <li><a href="destinations.html#rishikesh">Rishikesh</a></li>
+        <li><a href="destinations.html#nainital">Nainital</a></li>
+        <li><a href="destinations.html#shimla">Shimla</a></li>
+        <li><a href="destinations.html#manali">Manali</a></li>
+        <li><a href="destinations.html#jaipur">Jaipur</a></li>
+        <li><a href="destinations.html#goa">Goa</a></li>
+        <li><a href="destinations.html#kerala">Kerala</a></li>
+        <li><a href="destinations.html#thailand">Thailand</a></li>
+        <li><a href="destinations.html#dubai">Dubai</a></li>
+        <li><a href="destinations.html#australia">Australia</a></li>
+      </ul></nav>
+      <div><h2>Contact</h2>
+        <address>414, 4th Floor, A Wing, Mayuresh Trade Centre, behind Mayuresh Hospital, Vashi-Turbhe Road, Sector 19A, Turbhe, Navi Mumbai 400703</address>
+        <ul>
+          <li><a href="tel:+917045553717">+91 70455 53717</a></li>
+          <li><a href="mailto:info@wecanfly.com">info@wecanfly.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="end"><p>&copy; 2026 WeCanFlai. All rights reserved.</p><p><a href="credits.html">Photo credits</a></p></div>
+  </div>
+</footer>
 </body>
 </html>

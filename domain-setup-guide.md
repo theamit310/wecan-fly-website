@@ -1,6 +1,6 @@
-# Connecting Your WeCan Fly Website to Your GoDaddy Domain
+# Connecting Your WeCanFlai Website to Your GoDaddy Domain
 
-This guide will walk you through how to connect your static WeCan Fly website to a domain name purchased from GoDaddy.
+This guide will walk you through how to connect your static WeCanFlai website to a domain name purchased from GoDaddy.
 
 ## Option 1: Using GoDaddy's Hosting Service
 

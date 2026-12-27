@@ -1,1182 +1,174 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Browse our collection of tourism packages for Uttarakhand, Himachal Pradesh, and international destinations like Dubai, Thailand, and Australia. Explore with WeCan Fly's customized travel packages.">
-    <meta name="keywords" content="Uttarakhand travel packages, Rishikesh tours, Nainital packages, Shimla Manali tours, Dubai luxury packages, Thailand tour packages, Australia travel packages, international tours from India">
-    
-    <title>Tour Packages - WeCan Fly</title>
-    
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <style>
-        .package-filters {
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
-            margin-bottom: 30px;
-        }
-        
-        .filter-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        
-        .filter-group {
-            flex: 1;
-            min-width: 200px;
-        }
-        
-        .filter-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-        
-        .filter-group select,
-        .filter-group input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-        }
-        
-        .filter-buttons {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .package-details {
-            background-color: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            margin-bottom: 30px;
-        }
-        
-        .package-header {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-        
-        .package-header-image {
-            height: 300px;
-        }
-        
-        .package-header-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .package-header-content {
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .package-header-content h2 {
-            font-size: 2rem;
-            margin-bottom: 15px;
-            color: var(--dark-color);
-        }
-        
-        .package-header-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        
-        .package-meta-item {
-            display: flex;
-            align-items: center;
-        }
-        
-        .package-meta-item i {
-            color: var(--primary-color);
-            margin-right: 8px;
-        }
-        
-        .package-price-large {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin: 15px 0;
-        }
-        
-        .price-note {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 20px;
-        }
-        
-        .package-body {
-            padding: 30px;
-        }
-        
-        .package-nav {
-            display: flex;
-            border-bottom: 1px solid #eee;
-            margin-bottom: 20px;
-        }
-        
-        .package-nav-item {
-            padding: 10px 20px;
-            cursor: pointer;
-            font-weight: 600;
-            border-bottom: 3px solid transparent;
-        }
-        
-        .package-nav-item.active {
-            color: var(--primary-color);
-            border-bottom-color: var(--primary-color);
-        }
-        
-        .package-content-section {
-            display: none;
-        }
-        
-        .package-content-section.active {
-            display: block;
-        }
-        
-        .itinerary-day {
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px dashed #eee;
-        }
-        
-        .itinerary-day:last-child {
-            border-bottom: none;
-        }
-        
-        .day-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        
-        .day-number {
-            background-color: var(--primary-color);
-            color: white;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            margin-right: 10px;
-        }
-        
-        .day-title {
-            font-weight: 600;
-            font-size: 1.2rem;
-        }
-        
-        .inclusion-list,
-        .exclusion-list {
-            padding-left: 20px;
-        }
-        
-        .inclusion-list li,
-        .exclusion-list li {
-            margin-bottom: 8px;
-            position: relative;
-            padding-left: 10px;
-        }
-        
-        .inclusion-list li:before {
-            content: '';
-            position: absolute;
-            left: -10px;
-            top: 8px;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: var(--primary-color);
-        }
-        
-        .exclusion-list li:before {
-            content: '';
-            position: absolute;
-            left: -10px;
-            top: 8px;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: #f44336;
-        }
-        
-        .booking-form {
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
-            margin-top: 30px;
-        }
-        
-        .booking-form h3 {
-            margin-bottom: 20px;
-        }
-        
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-        
-        @media (max-width: 992px) {
-            .package-header {
-                grid-template-columns: 1fr;
-            }
-            
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trips and prices | WeCanFlai</title>
+  <meta name="description" content="Seven trips with day-by-day plans and prices: Rishikesh, Uttarakhand, Shimla and Manali, the Golden Triangle, Thailand, Dubai and Australia.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Trips and prices | WeCanFlai">
+  <meta property="og:description" content="Seven trips with day-by-day plans and prices: Rishikesh, Uttarakhand, Shimla and Manali, the Golden Triangle, Thailand, Dubai and Australia.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WeCanFlai">
+  <meta property="og:image" content="images/share.jpg">
+  <link rel="icon" href="images/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="images/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="css/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script src="js/main.js?v=2" defer></script>
 </head>
 <body>
-    <!-- Header Section -->
-    <header>
-        <div class="container nav-container">
-            <div class="logo">
-                <img src="images/logo.png" alt="WeCan Fly Logo">
-                <div>
-                    <h1>WeCan Fly</h1>
-                    <span>Travel India, Live Free</span>
-                </div>
-            </div>
-            
-            <button class="hamburger" aria-label="Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="destinations.html">Destinations</a></li>
-                    <li><a href="packages.html" class="active">Packages</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    
-    <!-- Page Banner -->
-    <section class="page-banner" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/packages-banner.jpg');">
-        <div class="banner-content">
-            <h1>Tour Packages</h1>
-            <p>Discover our carefully crafted travel packages to experience the best of India</p>
-        </div>
-    </section>
-    
-    <section class="packages-section">
-        <div class="container">
-            <!-- Package Filters -->
-            <div class="package-filters animate-on-scroll">
-                <h2>Find Your Perfect Package</h2>
-                <div class="filter-row">
-                    <div class="filter-group">
-                        <label for="destination">Destination</label>
-                        <select id="destination">
-                            <option value="">All Destinations</option>
-                            <option value="rishikesh">Rishikesh</option>
-                            <option value="nainital">Nainital</option>
-                            <option value="shimla">Shimla</option>
-                            <option value="manali">Manali</option>
-                            <option value="jaipur">Jaipur</option>
-                            <option value="goa">Goa</option>
-                            <option value="kerala">Kerala</option>
-                            <option value="thailand">Thailand</option>
-                            <option value="dubai">Dubai</option>
-                            <option value="australia">Australia</option>
-                        </select>
-                    </div>
-                    
-                    <div class="filter-group">
-                        <label for="duration">Duration</label>
-                        <select id="duration">
-                            <option value="">Any Duration</option>
-                            <option value="short">1-3 Days</option>
-                            <option value="medium">4-7 Days</option>
-                            <option value="long">8+ Days</option>
-                        </select>
-                    </div>
-                    
-                    <div class="filter-group">
-                        <label for="package-type">Package Type</label>
-                        <select id="package-type">
-                            <option value="">All Types</option>
-                            <option value="budget">Budget</option>
-                            <option value="premium">Premium</option>
-                            <option value="group">Group Tours</option>
-                            <option value="customized">Customized</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="filter-row">
-                    <div class="filter-group">
-                        <label for="price-range">Price Range</label>
-                        <select id="price-range">
-                            <option value="">Any Price</option>
-                            <option value="economy">Under ₹10,000</option>
-                            <option value="standard">₹10,000 - ₹30,000</option>
-                            <option value="luxury">Above ₹30,000</option>
-                        </select>
-                    </div>
-                    
-                    <div class="filter-group">
-                        <label for="travel-date">Travel Date</label>
-                        <input type="month" id="travel-date">
-                    </div>
-                    
-                    <div class="filter-group">
-                        <label for="travelers">Number of Travelers</label>
-                        <select id="travelers">
-                            <option value="1">1 Person</option>
-                            <option value="2" selected>2 People</option>
-                            <option value="3">3 People</option>
-                            <option value="4">4 People</option>
-                            <option value="5+">5+ People</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="filter-buttons">
-                    <button class="btn">Search Packages</button>
-                    <button class="btn btn-secondary">Reset Filters</button>
-                </div>
-            </div>
-            
-            <!-- Ad Space -->
-            <div class="ad-container">
-                <p>Space reserved for Google AdSense</p>
-            </div>
-            
-            <!-- Package 1: Rishikesh Yoga & Adventure -->
-            <div id="rishikesh-adventure" class="package-details animate-on-scroll">
-                <div class="package-header">
-                    <div class="package-header-image">
-                        <img src="images/rishikesh-package.jpg" alt="Rishikesh Yoga & Adventure Package">
-                    </div>
-                    <div class="package-header-content">
-                        <h2>Rishikesh Yoga & Adventure</h2>
-                        <div class="package-header-meta">
-                            <div class="package-meta-item">
-                                <i class="far fa-clock"></i>
-                                <span>3 Days / 2 Nights</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Rishikesh, Uttarakhand</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-tag"></i>
-                                <span>Bestseller</span>
-                            </div>
-                        </div>
-                        <p>Experience the perfect blend of spiritual enlightenment and adventure in the Yoga Capital of the World. Enjoy yoga sessions by the Ganges, thrilling white water rafting, and visits to sacred temples.</p>
-                        <div class="package-price-large">
-                            From ₹7,999 per person
-                        </div>
-                        <p class="price-note">*Price may vary based on travel dates and accommodation type</p>
-                        <a href="#booking-form" class="btn">Book Now</a>
-                    </div>
-                </div>
-                
-                <div class="package-body">
-                    <div class="package-nav">
-                        <div class="package-nav-item active" data-target="itinerary">Itinerary</div>
-                        <div class="package-nav-item" data-target="inclusions">Inclusions & Exclusions</div>
-                        <div class="package-nav-item" data-target="accommodation">Accommodation</div>
-                    </div>
-                    
-                    <div id="itinerary" class="package-content-section active">
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">1</div>
-                                <div class="day-title">Arrival in Delhi</div>
-                            </div>
-                            <p>Arrive at Delhi International Airport. Our representative will meet and assist you at the airport and transfer you to your hotel. After check-in, relax and recover from jet lag. Overnight stay in Delhi.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">2</div>
-                                <div class="day-title">Delhi Sightseeing</div>
-                            </div>
-                            <p>After breakfast, proceed for a full-day sightseeing tour of Old and New Delhi. Visit historical monuments like Red Fort, Jama Masjid, Qutub Minar, Humayun's Tomb, and drive past government buildings. Evening free for shopping at Chandni Chowk. Overnight stay in Delhi.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">3</div>
-                                <div class="day-title">Delhi to Agra</div>
-                            </div>
-                            <p>After breakfast, drive to Agra (approx. 4 hours). On arrival, check-in at your hotel. Later, visit the magnificent Agra Fort and the breathtaking Taj Mahal at sunset. Overnight stay in Agra.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">4</div>
-                                <div class="day-title">Agra to Jaipur via Fatehpur Sikri</div>
-                            </div>
-                            <p>Early morning, visit Taj Mahal at sunrise (optional). After breakfast, drive to Jaipur (approx. 5 hours) with a stop at Fatehpur Sikri, the abandoned Mughal city. On arrival in Jaipur, check-in at your hotel. Evening at leisure. Overnight stay in Jaipur.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">5</div>
-                                <div class="day-title">Jaipur Sightseeing</div>
-                            </div>
-                            <p>After breakfast, visit Amber Fort with an elephant or jeep ride up the hill. Later, explore City Palace, Jantar Mantar Observatory, and drive past Hawa Mahal (Palace of Winds). Afternoon, enjoy shopping in the local markets. Overnight stay in Jaipur.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">6</div>
-                                <div class="day-title">Jaipur to Delhi Departure</div>
-                            </div>
-                            <p>After breakfast, drive back to Delhi (approx. 5 hours). Transfer to the airport for your onward journey with memories of your Golden Triangle tour.</p>
-                        </div>
-                    </div>
-                    
-                    <div id="inclusions" class="package-content-section">
-                        <h3>Inclusions</h3>
-                        <ul class="inclusion-list">
-                            <li>5 nights' accommodation in 4-star hotels</li>
-                            <li>Daily breakfast</li>
-                            <li>Private air-conditioned vehicle throughout the tour</li>
-                            <li>Professional English-speaking tour guide</li>
-                            <li>Monument entrance fees as per itinerary</li>
-                            <li>Elephant/Jeep ride at Amber Fort, Jaipur</li>
-                            <li>Welcome drink on arrival at hotels</li>
-                            <li>All applicable taxes</li>
-                        </ul>
-                        
-                        <h3 style="margin-top: 30px;">Exclusions</h3>
-                        <ul class="exclusion-list">
-                            <li>Airfare</li>
-                            <li>Meals other than mentioned</li>
-                            <li>Personal expenses (laundry, telephone calls, etc.)</li>
-                            <li>Camera fees at monuments</li>
-                            <li>Travel insurance</li>
-                            <li>Tips and gratuities</li>
-                            <li>Optional activities</li>
-                        </ul>
-                    </div>
-                    
-                    <div id="accommodation" class="package-content-section">
-                        <h3>Accommodation Details</h3>
-                        
-                        <div style="margin-bottom: 20px;">
-                            <h4>Delhi (2 nights)</h4>
-                            <p><strong>Hotel:</strong> Hotel Taj Princess or similar</p>
-                            <p><strong>Room Type:</strong> Deluxe Room</p>
-                            <p><strong>Amenities:</strong> Air conditioning, Wi-Fi, Restaurant, Room service</p>
-                        </div>
-                        
-                        <div style="margin-bottom: 20px;">
-                            <h4>Agra (1 night)</h4>
-                            <p><strong>Hotel:</strong> Howard Plaza The Fern or similar</p>
-                            <p><strong>Room Type:</strong> Superior Room</p>
-                            <p><strong>Amenities:</strong> Air conditioning, Wi-Fi, Swimming pool, Restaurant</p>
-                        </div>
-                        
-                        <div>
-                            <h4>Jaipur (2 nights)</h4>
-                            <p><strong>Hotel:</strong> Lemon Tree Premier or similar</p>
-                            <p><strong>Room Type:</strong> Classic Room</p>
-                            <p><strong>Amenities:</strong> Air conditioning, Wi-Fi, Swimming pool, Spa, Restaurant</p>
-                        </div>
-                        
-                        <p style="margin-top: 20px;"><i>* Hotel upgrades are available on request at additional cost.</i></p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Ad Space -->
-            <div class="ad-container">
-                <p>Space reserved for Google AdSense</p>
-            </div>
-            
-            <!-- Package 2: Shimla-Manali Adventure -->
-            <div id="shimla-manali" class="package-details animate-on-scroll">
-                <div class="package-header">
-                    <div class="package-header-image">
-                        <img src="images/shimla-package.jpg" alt="Shimla Manali Package">
-                    </div>
-                    <div class="package-header-content">
-                        <h2>Shimla-Manali Adventure</h2>
-                        <div class="package-header-meta">
-                            <div class="package-meta-item">
-                                <i class="far fa-clock"></i>
-                                <span>7 Days / 6 Nights</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Delhi - Shimla - Kufri - Manali - Rohtang Pass</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-tag"></i>
-                                <span>Premium</span>
-                            </div>
-                        </div>
-                        <p>Experience the breathtaking beauty of Himachal Pradesh with this exciting tour package covering the charming hill stations, snow-capped mountains, and adventure activities of Shimla and Manali.</p>
-                        <div class="package-price-large">
-                            From ₹32,999 per person
-                        </div>
-                        <p class="price-note">*Price may vary based on travel dates and group size</p>
-                        <a href="#booking-form" class="btn">Book Now</a>
-                    </div>
-                </div>
-                
-                <div class="package-body">
-                    <div class="package-nav">
-                        <div class="package-nav-item active" data-target="himachal-itinerary">Itinerary</div>
-                        <div class="package-nav-item" data-target="himachal-inclusions">Inclusions & Exclusions</div>
-                        <div class="package-nav-item" data-target="himachal-accommodation">Accommodation</div>
-                    </div>
-                    
-                    <div id="himachal-itinerary" class="package-content-section active">
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">1</div>
-                                <div class="day-title">Arrival in Delhi</div>
-                            </div>
-                            <p>Arrive at Delhi Airport/Railway Station. Our representative will meet and transfer you to your hotel. After check-in, rest and recover from your journey. Evening at leisure or optional Delhi city tour (additional cost). Overnight stay in Delhi.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">2</div>
-                                <div class="day-title">Delhi to Shimla</div>
-                            </div>
-                            <p>After breakfast, drive to Shimla (approx. 8 hours), the former summer capital of British India. Check-in at your hotel upon arrival. Evening free to explore Mall Road and Ridge area. Overnight stay in Shimla.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">3</div>
-                                <div class="day-title">Shimla - Kufri - Shimla</div>
-                            </div>
-                            <p>After breakfast, visit Kufri, a charming hill station known for its scenic beauty and adventure activities. Visit the Himalayan Wildlife Zoo and enjoy panoramic views from Mahasu Peak. Return to Shimla and visit Jakhu Temple, Christ Church, and Viceregal Lodge. Evening at leisure on Mall Road. Overnight in Shimla.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">4</div>
-                                <div class="day-title">Shimla to Manali</div>
-                            </div>
-                            <p>After breakfast, drive to Manali (approx. 7 hours), a beautiful hill station nestled in the mountains of Himachal Pradesh. En route, enjoy the scenic beauty of Kullu Valley and stop at Pandoh Dam and Sundernagar Lake. Check-in at your hotel upon arrival. Evening at leisure. Overnight in Manali.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">5</div>
-                                <div class="day-title">Manali Local Sightseeing</div>
-                            </div>
-                            <p>After breakfast, full day sightseeing of Manali. Visit the 450-year old Hadimba Devi Temple, Manu Temple, Vashisht Hot Water Springs and Temple. Explore the tibetan monasteries and Old Manali area. Evening free to explore Mall Road for shopping and dining. Overnight in Manali.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">6</div>
-                                <div class="day-title">Excursion to Rohtang Pass/Solang Valley</div>
-                            </div>
-                            <p>After breakfast, full day excursion to Rohtang Pass (subject to weather conditions and permits; if closed, visit Solang Valley instead). Enjoy various snow activities and stunning views of the surrounding peaks. Return to Manali by evening. Overnight stay in Manali.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">7</div>
-                                <div class="day-title">Manali to Delhi - Departure</div>
-                            </div>
-                            <p>After breakfast, check-out from your hotel and drive back to Delhi (approx. 12-14 hours). Evening transfer to Delhi Airport/Railway Station for your onward journey with beautiful memories of Himachal Pradesh.</p>
-                        </div>
-                    </div>
-                    
-                    <div id="himachal-inclusions" class="package-content-section">
-                        <h3>Inclusions</h3>
-                        <ul class="inclusion-list">
-                            <li>6 nights' accommodation (3/4-star hotels)</li>
-                            <li>Daily breakfast and dinner</li>
-                            <li>Private air-conditioned vehicle throughout the tour</li>
-                            <li>Professional English-speaking tour guide</li>
-                            <li>Sightseeing as per itinerary</li>
-                            <li>Rohtang Pass permits (subject to availability)</li>
-                            <li>All applicable taxes</li>
-                        </ul>
-                        
-                        <h3 style="margin-top: 30px;">Exclusions</h3>
-                        <ul class="exclusion-list">
-                            <li>Airfare</li>
-                            <li>Meals other than mentioned</li>
-                            <li>Personal expenses (laundry, telephone calls, etc.)</li>
-                            <li>Adventure activities and equipment</li>
-                            <li>Travel insurance</li>
-                            <li>Tips and gratuities</li>
-                            <li>Optional activities</li>
-                        </ul>
-                    </div>
-                    
-                    <div id="himachal-accommodation" class="package-content-section">
-                        <h3>Accommodation Details</h3>
-                        
-                        <div style="margin-bottom: 20px;">
-                            <h4>Delhi (1 night)</h4>
-                            <p><strong>Hotel:</strong> Fragrant Nature Kochi or similar</p>
-                            <p><strong>Room Type:</strong> Premium Room</p>
-                            <p><strong>Amenities:</strong> Air conditioning, Wi-Fi, Swimming pool, Spa, Restaurant</p>
-                        </div>
-                        
-                        <div style="margin-bottom: 20px;">
-                            <h4>Munnar (2 nights)</h4>
-                            <p><strong>Hotel:</strong> The Panoramic Gateway or similar</p>
-                            <p><strong>Room Type:</strong> Deluxe Room</p>
-                            <p><strong>Amenities:</strong> Air conditioning, Wi-Fi, Mountain view, Restaurant</p>
-                        </div>
-                        
-                        <div style="margin-bottom: 20px;">
-                            <h4>Thekkady (1 night)</h4>
-                            <p><strong>Hotel:</strong> Spice Village or similar</p>
-                            <p><strong>Room Type:</strong> Garden Villa</p>
-                            <p><strong>Amenities:</strong> Fan-cooled cottages, Wi-Fi, Eco-friendly amenities, Restaurant</p>
-                        </div>
-                        
-                        <div>
-                            <h4>Alleppey (1 night)</h4>
-                            <p><strong>Accommodation:</strong> Premium Houseboat</p>
-                            <p><strong>Room Type:</strong> Air-conditioned Cabin</p>
-                            <p><strong>Amenities:</strong> Private bathroom, Viewing deck, Dining area, Full board meals</p>
-                        </div>
-                        
-                        <p style="margin-top: 20px;"><i>* Hotel upgrades are available on request at additional cost.</i></p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- International Packages Section Header -->
-            <h2 class="section-title" style="text-align: center; margin: 60px 0 30px;">International Packages</h2>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png?v=2" width="770" height="295" alt="WeCanFlai, home"></a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="packages.html" aria-current="page">Trips</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn" href="https://wa.me/917045553717">WhatsApp us</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
 
-            <!-- Package: Dubai Luxury Experience -->
-            <div id="dubai-luxury" class="package-details animate-on-scroll">
-                <div class="package-header">
-                    <div class="package-header-image">
-                        <img src="images/dubai-luxury.jpg" alt="Dubai Luxury Package">
-                    </div>
-                    <div class="package-header-content">
-                        <h2>Dubai Luxury Experience</h2>
-                        <div class="package-header-meta">
-                            <div class="package-meta-item">
-                                <i class="far fa-clock"></i>
-                                <span>5 Days / 4 Nights</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Dubai, UAE</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-tag"></i>
-                                <span>Luxury</span>
-                            </div>
-                        </div>
-                        <p>Experience the height of luxury in the ultramodern city of Dubai. Stay in 5-star accommodations, enjoy a desert safari, visit the Burj Khalifa, and indulge in world-class shopping and dining experiences.</p>
-                        <div class="package-price-large">
-                            From ₹85,000 per person
-                        </div>
-                        <p class="price-note">*Price may vary based on travel dates and accommodation type</p>
-                    </div>
-                </div>
-                
-                <div class="package-tabs">
-                    <button class="tab-btn active" data-target="itinerary-dubai">Itinerary</button>
-                    <button class="tab-btn" data-target="inclusions-dubai">Inclusions & Exclusions</button>
-                    <button class="tab-btn" data-target="booking-dubai">Book Now</button>
-                </div>
-                
-                <div class="package-content">
-                    <!-- Itinerary Section -->
-                    <div id="itinerary-dubai" class="package-content-section active">
-                        <h3>Itinerary</h3>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">1</div>
-                                <div class="day-title">Arrival in Dubai & City Tour</div>
-                            </div>
-                            <p>Arrive at Dubai International Airport. Check-in to your 5-star hotel and relax. In the afternoon, enjoy a city tour including Dubai Frame, Dubai Mall (exterior), and Jumeirah Beach. Evening at leisure.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">2</div>
-                                <div class="day-title">Burj Khalifa & Dubai Mall</div>
-                            </div>
-                            <p>Visit the iconic Burj Khalifa and enjoy panoramic views from the observation deck. Spend time at Dubai Mall for shopping and entertainment. Watch the spectacular Dubai Fountain show in the evening.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">3</div>
-                                <div class="day-title">Desert Safari Experience</div>
-                            </div>
-                            <p>Morning at leisure. Afternoon desert safari including dune bashing, camel riding, and sandboarding. Enjoy a BBQ dinner under the stars with traditional entertainment including belly dancing and tanoura shows.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">4</div>
-                                <div class="day-title">Abu Dhabi Day Trip</div>
-                            </div>
-                            <p>Full-day excursion to Abu Dhabi. Visit Sheikh Zayed Grand Mosque, Ferrari World (exterior), and the Corniche. Return to Dubai in the evening for a dinner cruise on a traditional dhow boat.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">5</div>
-                                <div class="day-title">Departure</div>
-                            </div>
-                            <p>Last-minute shopping at the Gold and Spice Souks. Check-out from the hotel and transfer to Dubai International Airport for your departure flight.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Package: Thailand Group Adventure -->
-            <div id="thailand-group" class="package-details animate-on-scroll">
-                <div class="package-header">
-                    <div class="package-header-image">
-                        <img src="images/thailand-group.jpg" alt="Thailand Group Adventure Package">
-                    </div>
-                    <div class="package-header-content">
-                        <h2>Thailand Group Adventure</h2>
-                        <div class="package-header-meta">
-                            <div class="package-meta-item">
-                                <i class="far fa-clock"></i>
-                                <span>6 Days / 5 Nights</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Bangkok - Pattaya - Phuket</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-tag"></i>
-                                <span>Group Tour</span>
-                            </div>
-                        </div>
-                        <p>Join our group adventure through Thailand's most exciting destinations. Explore vibrant Bangkok, experience the nightlife of Pattaya, and relax on the beautiful beaches of Phuket with like-minded travelers.</p>
-                        <div class="package-price-large">
-                            From ₹55,000 per person
-                        </div>
-                        <p class="price-note">*Price may vary based on group size and travel dates</p>
-                        <a href="#booking-form" class="btn">Book Now</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Package: Australia Premium Tour -->
-            <div id="australia-premium" class="package-details animate-on-scroll">
-                <div class="package-header">
-                    <div class="package-header-image">
-                        <img src="images/australia-premium.jpg" alt="Australia Premium Tour">
-                    </div>
-                    <div class="package-header-content">
-                        <h2>Australia Premium Tour</h2>
-                        <div class="package-header-meta">
-                            <div class="package-meta-item">
-                                <i class="far fa-clock"></i>
-                                <span>10 Days / 9 Nights</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Sydney - Melbourne - Gold Coast - Great Barrier Reef</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-tag"></i>
-                                <span>Premium</span>
-                            </div>
-                        </div>
-                        <p>Experience the best of Australia with our comprehensive premium tour. From Sydney's iconic Opera House to the Great Barrier Reef, Melbourne's culture to Gold Coast's beaches, this tour covers Australia's must-see attractions.</p>
-                        <div class="package-price-large">
-                            From ₹2,25,000 per person
-                        </div>
-                        <p class="price-note">*Price may vary based on travel dates, accommodation, and flight options</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Package: Complete Uttarakhand -->
-            <div id="uttarakhand-group" class="package-details animate-on-scroll">
-                <div class="package-header">
-                    <div class="package-header-image">
-                        <img src="images/uttarakhand-group.jpg" alt="Complete Uttarakhand Tour Package">
-                    </div>
-                    <div class="package-header-content">
-                        <h2>Complete Uttarakhand Experience</h2>
-                        <div class="package-header-meta">
-                            <div class="package-meta-item">
-                                <i class="far fa-clock"></i>
-                                <span>7 Days / 6 Nights</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Haridwar - Rishikesh - Mussoorie - Nainital</span>
-                            </div>
-                            <div class="package-meta-item">
-                                <i class="fas fa-tag"></i>
-                                <span>Our Specialty</span>
-                            </div>
-                        </div>
-                        <p>Experience the best of Uttarakhand with our comprehensive tour package. From spiritual enlightenment in Haridwar and Rishikesh to the scenic beauty of Mussoorie and Nainital, discover the diverse landscapes of Dev Bhoomi.</p>
-                        <div class="package-price-large">
-                            From ₹19,999 per person
-                        </div>
-                        <p class="price-note">*Price may vary based on travel dates and group size</p>
-                        <a href="#booking-form" class="btn">Book Now</a>
-                    </div>
-                </div>
-                
-                <div class="package-tabs">
-                    <button class="tab-btn active" data-target="itinerary-uttarakhand">Itinerary</button>
-                    <button class="tab-btn" data-target="inclusions-uttarakhand">Inclusions & Exclusions</button>
-                    <button class="tab-btn" data-target="booking-uttarakhand">Book Now</button>
-                </div>
-                
-                <div class="package-content">
-                    <!-- Itinerary Section -->
-                    <div id="itinerary-uttarakhand" class="package-content-section active">
-                        <h3>Itinerary</h3>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">1</div>
-                                <div class="day-title">Arrival in Haridwar</div>
-                            </div>
-                            <p>Arrive in Haridwar and check-in to your hotel. Visit Har Ki Pauri for the evening Ganga Aarti ceremony, a spiritual experience not to be missed. Return to your hotel for dinner and overnight stay.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">2</div>
-                                <div class="day-title">Haridwar to Rishikesh</div>
-                            </div>
-                            <p>After breakfast, drive to Rishikesh (25 km). Visit key attractions including Laxman Jhula, Ram Jhula, Triveni Ghat, and the Beatles Ashram. Evening free for leisure or optional yoga session. Overnight in Rishikesh.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">3</div>
-                                <div class="day-title">Rishikesh Adventure Day</div>
-                            </div>
-                            <p>Full day dedicated to adventure activities in Rishikesh. Enjoy white water rafting on the Ganges (16km stretch), cliff jumping, and body surfing. Optional activities include bungee jumping or flying fox (additional cost). Evening at leisure. Overnight in Rishikesh.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">4</div>
-                                <div class="day-title">Rishikesh to Mussoorie</div>
-                            </div>
-                            <p>After breakfast, drive to Mussoorie (80 km). Check-in at your hotel and later visit Gun Hill, Kempty Falls, and Mall Road. Enjoy panoramic views of the Himalayan ranges. Overnight in Mussoorie.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">5</div>
-                                <div class="day-title">Mussoorie to Nainital</div>
-                            </div>
-                            <p>After breakfast, drive to Nainital (295 km). Check-in at your hotel upon arrival. Evening free to explore Mall Road and the lakeside area. Enjoy a boat ride on Naini Lake if time permits. Overnight in Nainital.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">6</div>
-                                <div class="day-title">Nainital Lake Tour</div>
-                            </div>
-                            <p>Full day excursion to visit the Lake Tour (Bhimtal, Sattal, Naukuchiatal). Visit Snow View Point for panoramic views of the Himalayan peaks. Evening free for shopping at the local markets. Overnight in Nainital.</p>
-                        </div>
-                        
-                        <div class="itinerary-day">
-                            <div class="day-header">
-                                <div class="day-number">7</div>
-                                <div class="day-title">Departure</div>
-                            </div>
-                            <p>After breakfast, check-out from your hotel. Transfer to Kathgodam railway station or Pantnagar airport for your onward journey.</p>
-                        </div>
-                    </div>
-                    
-                    <div id="inclusions-uttarakhand" class="package-content-section">
-                        <h3>Inclusions</h3>
-                        <ul class="inclusion-list">
-                            <li>6 nights' accommodation in 3-star hotels</li>
-                            <li>Daily breakfast and dinner</li>
-                            <li>Private air-conditioned vehicle for all transfers and sightseeing</li>
-                            <li>Professional English-speaking tour guide</li>
-                            <li>Yoga session in Rishikesh</li>
-                            <li>White water rafting in Rishikesh (16km stretch)</li>
-                            <li>All applicable taxes</li>
-                        </ul>
-                        
-                        <h3 style="margin-top: 30px;">Exclusions</h3>
-                        <ul class="exclusion-list">
-                            <li>Airfare</li>
-                            <li>Meals other than mentioned</li>
-                            <li>Personal expenses (laundry, telephone calls, etc.)</li>
-                            <li>Camera fees at monuments</li>
-                            <li>Travel insurance</li>
-                            <li>Tips and gratuities</li>
-                            <li>Optional activities</li>
-                        </ul>
-                    </div>
-                    
-                    <div id="booking-uttarakhand" class="package-content-section">
-                        <h3>Book Your Package</h3>
-                        <form id="uttarakhand-booking-form">
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="uttarakhand-booking-name">Full Name *</label>
-                                    <input type="text" id="uttarakhand-booking-name" name="name" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="uttarakhand-booking-email">Email Address *</label>
-                                    <input type="email" id="uttarakhand-booking-email" name="email" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="uttarakhand-booking-phone">Phone Number *</label>
-                                    <input type="tel" id="uttarakhand-booking-phone" name="phone" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="uttarakhand-booking-package">Select Package *</label>
-                                    <select id="uttarakhand-booking-package" name="package" required>
-                                        <option value="">-- Select Package --</option>
-                                        <option value="complete-uttarakhand">Complete Uttarakhand Experience</option>
-                                        <option value="rishikesh-adventure">Rishikesh Yoga & Adventure</option>
-                                        <option value="shimla-manali">Shimla-Manali Adventure</option>
-                                        <option value="other">Other (Please specify)</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="uttarakhand-booking-date">Travel Date *</label>
-                                    <input type="date" id="uttarakhand-booking-date" name="date" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="uttarakhand-booking-persons">Number of Travelers *</label>
-                                    <select id="uttarakhand-booking-persons" name="persons" required>
-                                        <option value="1">1 Person</option>
-                                        <option value="2" selected>2 People</option>
-                                        <option value="3">3 People</option>
-                                        <option value="4">4 People</option>
-                                        <option value="5">5 People</option>
-                                        <option value="6+">6+ People</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="form-group" style="grid-column: 1 / -1;">
-                                    <label for="uttarakhand-booking-message">Special Requirements</label>
-                                    <textarea id="uttarakhand-booking-message" name="message" rows="4"></textarea>
-                                </div>
-                            </div>
-                            
-                            <div style="margin-top: 20px;">
-                                <button type="submit" class="btn">Submit Booking Request</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Booking Form -->
-            <div id="booking-form" class="booking-form animate-on-scroll">
-                <h3>Book Your Package</h3>
-                <form id="package-booking-form">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="booking-name">Full Name *</label>
-                            <input type="text" id="booking-name" name="name" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="booking-email">Email Address *</label>
-                            <input type="email" id="booking-email" name="email" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="booking-phone">Phone Number *</label>
-                            <input type="tel" id="booking-phone" name="phone" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="booking-package">Select Package *</label>
-                            <select id="booking-package" name="package" required>
-                                <option value="">-- Select Package --</option>
-                                <option value="golden-triangle">Golden Triangle Tour</option>
-                                <option value="kerala-bliss">Kerala Bliss</option>
-                                <option value="ladakh-adventure">Ladakh Adventure</option>
-                                <option value="goa-beach">Goa Beach Holiday</option>
-                                <option value="other">Other (Please specify)</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="booking-date">Travel Date *</label>
-                            <input type="date" id="booking-date" name="date" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="booking-persons">Number of Travelers *</label>
-                            <select id="booking-persons" name="persons" required>
-                                <option value="1">1 Person</option>
-                                <option value="2" selected>2 People</option>
-                                <option value="3">3 People</option>
-                                <option value="4">4 People</option>
-                                <option value="5">5 People</option>
-                                <option value="6+">6+ People</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group" style="grid-column: 1 / -1;">
-                            <label for="booking-message">Special Requirements</label>
-                            <textarea id="booking-message" name="message" rows="4"></textarea>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: 20px;">
-                        <button type="submit" class="btn">Submit Booking Request</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-container">
-            <div class="footer-company">
-                <h3>WeCan Fly</h3>
-                <p>Providing exceptional travel experiences across India since 2020. Our mission is to help travelers discover the beauty and diversity of India.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="destinations.html">Destinations</a></li>
-                    <li><a href="packages.html">Packages</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Popular Destinations</h3>
-                <ul>
-                    <li><a href="destinations.html#jaipur">Jaipur</a></li>
-                    <li><a href="destinations.html#goa">Goa</a></li>
-                    <li><a href="destinations.html#kerala">Kerala</a></li>
-                    <li><a href="destinations.html#agra">Agra</a></li>
-                    <li><a href="destinations.html#ladakh">Leh-Ladakh</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Contact</h3>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> 414, 4th Floor, A Wing, Mayuresh Trade Centre, Behind Mayuresh Hospital, Vashi-Turbhe Road, APMC Fruits & Vegetable Market, Sector 19A, Turbhe, Navi Mumbai, Maharashtra 400703</li>
-                    <li><i class="fas fa-phone"></i> +91 70455 53717</li>
-                    <li><i class="fas fa-envelope"></i> info@wecanfly.com</li>
-                    <li><a href="https://wa.me/917045553717"><i class="fab fa-whatsapp"></i> WhatsApp Us</a></li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="copyright">
-            <div class="container">
-                <p>&copy; 2025 WeCan Fly. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
-            </div>
-        </div>
-    </footer>
-    
-    <!-- Custom JavaScript -->
-    <script src="js/main.js"></script>
-    
-    <script>
-        // Package details tab functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            // Package tabs
-            const packageNavItems = document.querySelectorAll('.package-nav-item');
-            packageNavItems.forEach(item => {
-                item.addEventListener('click', function() {
-                    const target = this.getAttribute('data-target');
-                    const parent = this.closest('.package-body');
-                    
-                    // Remove active class from all nav items and content sections
-                    parent.querySelectorAll('.package-nav-item').forEach(navItem => {
-                        navItem.classList.remove('active');
-                    });
-                    
-                    parent.querySelectorAll('.package-content-section').forEach(section => {
-                        section.classList.remove('active');
-                    });
-                    
-                    // Add active class to clicked nav item and target content section
-                    this.classList.add('active');
-                    parent.querySelector(`#${target}`).classList.add('active');
-                });
-            });
-            
-            // Booking form submission
-            const bookingForm = document.getElementById('package-booking-form');
-            if (bookingForm) {
-                bookingForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    // Form validation would go here
-                    
-                    // Show success message
-                    bookingForm.innerHTML = `
-                        <div style="text-align: center; padding: 20px;">
-                            <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 15px;"></i>
-                            <h3>Thank You for Your Booking Request!</h3>
-                            <p style="margin: 10px 0 20px;">We have received your booking request and will contact you within 24 hours to confirm availability and process your booking.</p>
-                            <p>Reference Number: <strong>WCF-${Math.floor(Math.random() * 10000)}</strong></p>
-                        </div>
-                    `;
-                });
-            }
-        });
-    </script>
+<section class="page"><div class="wrap"><h1>Trips and prices</h1><p class="lede">Seven trips, from three days in Rishikesh to ten in Australia. Every one can be changed to suit you.</p></div></section>
+<section class="trips"><div class="wrap">
+  <form class="filters" aria-label="Filter trips">
+    <div class="field"><label for="dest">Destination</label><select id="dest" name="dest"><option value="">Anywhere</option><option value="rishikesh">Rishikesh</option><option value="nainital">Nainital</option><option value="shimla">Shimla</option><option value="manali">Manali</option><option value="jaipur">Jaipur</option><option value="thailand">Thailand</option><option value="dubai">Dubai</option><option value="australia">Australia</option></select></div>
+    <div class="field"><label for="days">Length</label><select id="days" name="days"><option value="">Any length</option><option value="short">1 to 3 days</option><option value="medium">4 to 7 days</option><option value="long">8 days or more</option></select></div>
+    <div class="field"><label for="type">Type</label><select id="type" name="type"><option value="">All types</option><option value="budget">Budget</option><option value="premium">Premium</option><option value="group">Group</option><option value="custom">Priced on request</option></select></div>
+    <div class="field"><label for="price">Price a person</label><select id="price" name="price"><option value="">Any price</option><option value="low">Under ₹10,000</option><option value="mid">₹10,000 to ₹30,000</option><option value="high">Above ₹30,000</option></select></div>
+    <button class="btn line" type="reset">Clear</button>
+  </form>
+  <p class="count" role="status">All 7 trips</p>
+  <article class="trip" id="rishikesh-adventure" data-dest="rishikesh" data-days="3" data-type="budget" data-price="7999" style="view-transition-name:t0">
+    <div class="f"><img src="images/photos/rafting-800.webp" srcset="images/photos/rafting-800.webp 800w, images/photos/rafting-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 42vw" width="1600" height="1238" alt="A raft on the Ganges near Rishikesh" fetchpriority="high" decoding="async"></div>
+    <div>
+      <h2>Rishikesh Yoga &amp; Adventure</h2>
+      <p class="route">3 days, 2 nights: Rishikesh, Uttarakhand</p>
+      <p>Yoga sessions by the Ganges, white water rafting and visits to the temples of Rishikesh.</p>
+      <div class="buy"><p class="price">₹7,999<small>Starting price per person. Price varies with travel dates and accommodation type.</small></p><a class="btn" href="#book" data-trip="Rishikesh Yoga &amp; Adventure">Book this trip <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+      <p>Ask us for the day-by-day plan and what the price covers.</p>
+    </div>
+  </article>
+  <article class="trip" id="uttarakhand-group" data-dest="rishikesh nainital" data-days="7" data-type="group" data-price="19999" style="view-transition-name:t1">
+    <div class="f"><img src="images/photos/nainital-800.webp" srcset="images/photos/nainital-800.webp 800w, images/photos/nainital-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 42vw" width="1600" height="1278" alt="Naini Lake with Nainital town and hills around it" loading="lazy" decoding="async"></div>
+    <div>
+      <h2>Complete Uttarakhand</h2>
+      <p class="route">7 days, 6 nights: Haridwar, Rishikesh, Mussoorie, Nainital</p>
+      <p>Evening aarti in Haridwar, a rafting day in Rishikesh, then up to Mussoorie and across to the lakes around Nainital.</p>
+      <div class="buy"><p class="price">₹19,999<small>Starting price per person. Price varies with travel dates and group size.</small></p><a class="btn" href="#book" data-trip="Complete Uttarakhand">Book this trip <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+      <details><summary>Day by day</summary><div class="in"><ol class="plan"><li><strong>Arrive in Haridwar</strong>Check in to your hotel, then go to Har Ki Pauri for the evening Ganga Aarti. Dinner and overnight at the hotel.</li><li><strong>Haridwar to Rishikesh</strong>Drive to Rishikesh after breakfast (25 km). See Laxman Jhula, Ram Jhula, Triveni Ghat and the Beatles Ashram. The evening is free, with an optional yoga session.</li><li><strong>Adventure day in Rishikesh</strong>White water rafting on a 16 km stretch of the Ganges, cliff jumping and body surfing. Bungee jumping and flying fox are available at extra cost.</li><li><strong>Rishikesh to Mussoorie</strong>Drive to Mussoorie after breakfast (80 km). Visit Gun Hill, Kempty Falls and Mall Road, with views of the Himalayan ranges.</li><li><strong>Mussoorie to Nainital</strong>A long drive to Nainital (295 km). The evening is free for Mall Road and the lakeside, with a boat ride on Naini Lake if there is time.</li><li><strong>The lakes around Nainital</strong>A full day at Bhimtal, Sattal and Naukuchiatal, then Snow View Point for the Himalayan peaks. Evening free for the local markets.</li><li><strong>Departure</strong>Check out after breakfast. We take you to Kathgodam railway station or Pantnagar airport.</li></ol></div></details>
+      <details><summary>What’s included</summary><div class="in lists"><div><h3>In the price</h3><ul class="ticks"><li>6 nights in 3-star hotels</li><li>Breakfast and dinner every day</li><li>Private air-conditioned vehicle for transfers and sightseeing</li><li>English-speaking tour guide</li><li>Yoga session in Rishikesh</li><li>White water rafting in Rishikesh (16 km stretch)</li><li>All applicable taxes</li></ul></div><div><h3>Not in the price</h3><ul class="ticks no"><li>Airfare</li><li>Meals other than those listed</li><li>Personal expenses such as laundry and calls</li><li>Camera fees at monuments</li><li>Travel insurance</li><li>Tips and gratuities</li><li>Optional activities</li></ul></div></div></details>
+    </div>
+  </article>
+  <article class="trip" id="shimla-manali" data-dest="shimla manali" data-days="7" data-type="premium" data-price="32999" style="view-transition-name:t2">
+    <div class="f"><img src="images/photos/manali-800.webp" srcset="images/photos/manali-800.webp 800w, images/photos/manali-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 42vw" width="1600" height="1066" alt="Snow and mountains near Manali" loading="lazy" decoding="async"></div>
+    <div>
+      <h2>Shimla-Manali Adventure</h2>
+      <p class="route">7 days, 6 nights: Delhi, Shimla, Kufri, Manali, Rohtang Pass</p>
+      <p>Delhi to Shimla and on to Manali by private car, with a day up at Rohtang Pass or Solang Valley.</p>
+      <div class="buy"><p class="price">₹32,999<small>Starting price per person. Price varies with travel dates and group size.</small></p><a class="btn" href="#book" data-trip="Shimla-Manali Adventure">Book this trip <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+      <details><summary>Day by day</summary><div class="in"><ol class="plan"><li><strong>Arrive in Delhi</strong>We meet you at the airport or railway station and take you to your hotel. The evening is free, with an optional Delhi city tour at extra cost.</li><li><strong>Delhi to Shimla</strong>Drive to Shimla after breakfast (about 8 hours). The evening is free for Mall Road and the Ridge.</li><li><strong>Shimla and Kufri</strong>Visit Kufri, the Himalayan Wildlife Zoo and Mahasu Peak. Back in Shimla, see Jakhu Temple, Christ Church and Viceregal Lodge.</li><li><strong>Shimla to Manali</strong>Drive to Manali (about 7 hours) through the Kullu Valley, stopping at Pandoh Dam and Sundernagar Lake.</li><li><strong>Manali</strong>See the 450-year-old Hadimba Devi Temple, Manu Temple, the Vashisht hot springs, the Tibetan monasteries and Old Manali. Evening free on Mall Road.</li><li><strong>Rohtang Pass or Solang Valley</strong>A full day at Rohtang Pass, depending on weather and permits. If the pass is closed, we go to Solang Valley instead.</li><li><strong>Manali to Delhi</strong>Check out after breakfast and drive back to Delhi (12 to 14 hours), with a transfer to the airport or railway station.</li></ol></div></details>
+      <details><summary>What’s included</summary><div class="in lists"><div><h3>In the price</h3><ul class="ticks"><li>6 nights in 3 and 4-star hotels</li><li>Breakfast and dinner every day</li><li>Private air-conditioned vehicle throughout</li><li>English-speaking tour guide</li><li>Sightseeing as listed in the plan</li><li>Rohtang Pass permits, subject to availability</li><li>All applicable taxes</li></ul></div><div><h3>Not in the price</h3><ul class="ticks no"><li>Airfare</li><li>Meals other than those listed</li><li>Personal expenses such as laundry and calls</li><li>Adventure activities and equipment</li><li>Travel insurance</li><li>Tips and gratuities</li><li>Optional activities</li></ul></div></div></details>
+    </div>
+  </article>
+  <article class="trip" id="golden-triangle" data-dest="jaipur" data-days="6" data-type="custom" data-price="0" style="view-transition-name:t3">
+    <div class="f"><img src="images/photos/taj-800.webp" srcset="images/photos/taj-800.webp 800w, images/photos/taj-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 42vw" width="1600" height="1062" alt="The Taj Mahal in Agra" loading="lazy" decoding="async"></div>
+    <div>
+      <h2>Golden Triangle</h2>
+      <p class="route">6 days, 5 nights: Delhi, Agra, Fatehpur Sikri, Jaipur</p>
+      <p>Delhi’s monuments, the Taj Mahal at sunset and two nights in Jaipur, all by private car.</p>
+      <div class="buy"><p class="price">Priced on request<small>We quote this trip for your dates and group size.</small></p><a class="btn" href="#book" data-trip="Golden Triangle">Book this trip <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+      <details><summary>Day by day</summary><div class="in"><ol class="plan"><li><strong>Arrive in Delhi</strong>We meet you at Delhi International Airport and take you to your hotel. The rest of the day is free.</li><li><strong>Old and New Delhi</strong>Red Fort, Jama Masjid, Qutub Minar and Humayun’s Tomb, with a drive past the government buildings. Evening free for Chandni Chowk.</li><li><strong>Delhi to Agra</strong>Drive to Agra after breakfast (about 4 hours). Visit Agra Fort, then the Taj Mahal at sunset.</li><li><strong>Agra to Jaipur</strong>An optional sunrise visit to the Taj Mahal, then the drive to Jaipur (about 5 hours) with a stop at Fatehpur Sikri, the abandoned Mughal city.</li><li><strong>Jaipur</strong>Amber Fort with an elephant or jeep ride up the hill, City Palace and Jantar Mantar, and a drive past Hawa Mahal. Afternoon in the local markets.</li><li><strong>Jaipur to Delhi</strong>Drive back to Delhi after breakfast (about 5 hours) and transfer to the airport.</li></ol></div></details>
+      <details><summary>What’s included</summary><div class="in lists"><div><h3>In the price</h3><ul class="ticks"><li>5 nights in 4-star hotels</li><li>Breakfast every day</li><li>Private air-conditioned vehicle throughout</li><li>English-speaking tour guide</li><li>Monument entrance fees listed in the plan</li><li>Elephant or jeep ride at Amber Fort</li><li>Welcome drink on arrival at hotels</li><li>All applicable taxes</li></ul></div><div><h3>Not in the price</h3><ul class="ticks no"><li>Airfare</li><li>Meals other than those listed</li><li>Personal expenses such as laundry and calls</li><li>Camera fees at monuments</li><li>Travel insurance</li><li>Tips and gratuities</li><li>Optional activities</li></ul></div></div></details>
+      <details><summary>Hotels</summary><div class="in hotels"><div><h3>Delhi, 2 nights</h3><p>Hotel Taj Princess or similar, Deluxe Room</p></div><div><h3>Agra, 1 night</h3><p>Howard Plaza The Fern or similar, Superior Room</p></div><div><h3>Jaipur, 2 nights</h3><p>Lemon Tree Premier or similar, Classic Room</p></div><p>Upgrades are available at extra cost.</p></div></details>
+    </div>
+  </article>
+  <article class="trip" id="thailand-group" data-dest="thailand" data-days="6" data-type="group" data-price="55000" style="view-transition-name:t4">
+    <div class="f"><img src="images/photos/thailand-800.webp" srcset="images/photos/thailand-800.webp 800w, images/photos/thailand-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 42vw" width="1600" height="1012" alt="Longtail boats and limestone cliffs in Thailand" loading="lazy" decoding="async"></div>
+    <div>
+      <h2>Thailand Group Adventure</h2>
+      <p class="route">6 days, 5 nights: Bangkok, Pattaya, Phuket</p>
+      <p>Bangkok, Pattaya and Phuket with a group: guided excursions, and free time on the beach.</p>
+      <div class="buy"><p class="price">₹55,000<small>Starting price per person. Price varies with group size and travel dates.</small></p><a class="btn" href="#book" data-trip="Thailand Group Adventure">Book this trip <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+      <p>Ask us for the day-by-day plan and what the price covers.</p>
+    </div>
+  </article>
+  <article class="trip" id="dubai-luxury" data-dest="dubai" data-days="5" data-type="premium" data-price="85000" style="view-transition-name:t5">
+    <div class="f"><img src="images/photos/dubai-800.webp" srcset="images/photos/dubai-800.webp 800w, images/photos/dubai-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 42vw" width="1600" height="1200" alt="The Dubai skyline with the Burj Khalifa" loading="lazy" decoding="async"></div>
+    <div>
+      <h2>Dubai Luxury Experience</h2>
+      <p class="route">5 days, 4 nights: Dubai and Abu Dhabi, UAE</p>
+      <p>A 5-star hotel, the Burj Khalifa observation deck, a desert safari and a day in Abu Dhabi.</p>
+      <div class="buy"><p class="price">₹85,000<small>Starting price per person. Price varies with travel dates and accommodation type.</small></p><a class="btn" href="#book" data-trip="Dubai Luxury Experience">Book this trip <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+      <details><summary>Day by day</summary><div class="in"><ol class="plan"><li><strong>Arrive in Dubai</strong>Check in to your 5-star hotel. In the afternoon, a city tour takes in the Dubai Frame, Dubai Mall (exterior) and Jumeirah Beach.</li><li><strong>Burj Khalifa and Dubai Mall</strong>Go up to the Burj Khalifa observation deck, spend time at Dubai Mall, and watch the Dubai Fountain in the evening.</li><li><strong>Desert safari</strong>Morning free. In the afternoon, dune bashing, camel riding and sandboarding, then a barbecue dinner with belly dancing and tanoura shows.</li><li><strong>Abu Dhabi</strong>A full day out: Sheikh Zayed Grand Mosque, Ferrari World (exterior) and the Corniche. Back in Dubai, dinner on a traditional dhow.</li><li><strong>Departure</strong>Last shopping at the Gold and Spice Souks, then a transfer to Dubai International Airport.</li></ol></div></details>
+    </div>
+  </article>
+  <article class="trip" id="australia-premium" data-dest="australia" data-days="10" data-type="premium" data-price="225000" style="view-transition-name:t6">
+    <div class="f"><img src="images/photos/australia-800.webp" srcset="images/photos/australia-800.webp 800w, images/photos/australia-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 42vw" width="1600" height="1066" alt="Sydney Opera House on the harbour" loading="lazy" decoding="async"></div>
+    <div>
+      <h2>Australia Premium Tour</h2>
+      <p class="route">10 days, 9 nights: Sydney, Melbourne, Gold Coast, Great Barrier Reef</p>
+      <p>Sydney and its Opera House, Melbourne, the beaches of the Gold Coast and the Great Barrier Reef.</p>
+      <div class="buy"><p class="price">₹2,25,000<small>Starting price per person. Price varies with travel dates, accommodation and flight options.</small></p><a class="btn" href="#book" data-trip="Australia Premium Tour">Book this trip <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+      <p>Ask us for the day-by-day plan and what the price covers.</p>
+    </div>
+  </article>
+  <div class="empty" hidden><h2>No listed trip matches</h2><p>We also plan trips from scratch. Clear the filters, or tell us what you have in mind.</p><div class="row"><button class="btn" type="button">Clear filters</button><a class="btn line" href="contact.html">Ask for a custom trip</a></div></div>
+</div></section>
+<section class="book" id="book"><div class="wrap two">
+  <div><h2>Book a trip</h2><p class="lede" style="margin-top:1rem">Fill this in and send it on WhatsApp or by email. We reply with availability and a final price. A 25% deposit confirms the booking.</p></div>
+  <form class="form" data-enquiry="bookings@wecanfly.com">
+    <div class="field full"><label for="f-trip">Trip</label><select id="f-trip" aria-describedby="f-trip-e" name="trip" required><option value="">Choose a trip</option><option value="Rishikesh Yoga &amp; Adventure">Rishikesh Yoga &amp; Adventure</option><option value="Complete Uttarakhand">Complete Uttarakhand</option><option value="Shimla-Manali Adventure">Shimla-Manali Adventure</option><option value="Golden Triangle">Golden Triangle</option><option value="Thailand Group Adventure">Thailand Group Adventure</option><option value="Dubai Luxury Experience">Dubai Luxury Experience</option><option value="Australia Premium Tour">Australia Premium Tour</option><option value="Something else">Something else</option></select><p class="err" id="f-trip-e" role="alert"></p></div><div class="field "><label for="f-name">Your name</label><input id="f-name" aria-describedby="f-name-e" name="name" type="text" autocomplete="name" required><p class="err" id="f-name-e" role="alert"></p></div><div class="field "><label for="f-phone">Phone</label><input id="f-phone" aria-describedby="f-phone-e" name="phone" type="tel" autocomplete="tel" required><p class="err" id="f-phone-e" role="alert"></p></div>
+    <div class="field "><label for="f-date">Start date</label><input id="f-date" aria-describedby="f-date-e" name="date" type="date" required><p class="err" id="f-date-e" role="alert"></p></div><div class="field "><label for="f-people">Travellers</label><select id="f-people" aria-describedby="f-people-e" name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select><p class="err" id="f-people-e" role="alert"></p></div>
+    <div class="field full"><label for="f-notes">Anything we should know <span style="font-weight:400">(optional)</span></label><textarea id="f-notes" aria-describedby="f-notes-e" name="notes"></textarea><p class="err" id="f-notes-e" role="alert"></p></div>
+    <div class="full row"><button class="btn" type="submit" value="whatsapp">Send on WhatsApp <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button><button class="btn line" type="submit" value="email">Send by email</button></div><p class="full done" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo.png?v=2" width="770" height="295" alt="WeCanFlai, home" loading="lazy"></a>
+        <p>Travel India, live free. Trips across India and abroad, planned in Navi Mumbai since 2020.</p>
+      </div>
+      <nav aria-label="Footer"><h2>Pages</h2><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="packages.html">Trips</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></nav>
+      <nav aria-label="Destinations"><h2>Destinations</h2><ul class="two-col">
+        <li><a href="destinations.html#rishikesh">Rishikesh</a></li>
+        <li><a href="destinations.html#nainital">Nainital</a></li>
+        <li><a href="destinations.html#shimla">Shimla</a></li>
+        <li><a href="destinations.html#manali">Manali</a></li>
+        <li><a href="destinations.html#jaipur">Jaipur</a></li>
+        <li><a href="destinations.html#goa">Goa</a></li>
+        <li><a href="destinations.html#kerala">Kerala</a></li>
+        <li><a href="destinations.html#thailand">Thailand</a></li>
+        <li><a href="destinations.html#dubai">Dubai</a></li>
+        <li><a href="destinations.html#australia">Australia</a></li>
+      </ul></nav>
+      <div><h2>Contact</h2>
+        <address>414, 4th Floor, A Wing, Mayuresh Trade Centre, behind Mayuresh Hospital, Vashi-Turbhe Road, Sector 19A, Turbhe, Navi Mumbai 400703</address>
+        <ul>
+          <li><a href="tel:+917045553717">+91 70455 53717</a></li>
+          <li><a href="mailto:info@wecanfly.com">info@wecanfly.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="end"><p>&copy; 2026 WeCanFlai. All rights reserved.</p><p><a href="credits.html">Photo credits</a></p></div>
+  </div>
+</footer>
 </body>
 </html>

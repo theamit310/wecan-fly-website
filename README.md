@@ -1,12 +1,11 @@
-# WeCan Fly Tourism Website
+# WeCanFlai Tourism Website
 
-A responsive and modern tourism website for a travel company named "WeCan Fly" with the tagline "Travel India, Live Free". This website showcases tourism packages for major Indian cities and destinations to attract travelers.
+A responsive and modern tourism website for a travel company named "WeCanFlai" with the tagline "Travel India, Live Free". This website showcases tourism packages for major Indian cities and destinations to attract travelers.
 
 ## Features
 
 - **Responsive Design:** Fully mobile-responsive layout that works on all devices
 - **SEO-Friendly Structure:** Optimized with metadata, semantic HTML, and clean URL structure
-- **Google AdSense Ready:** Dedicated spaces for future ad integration
 - **Modern UI:** Clean, vibrant design with engaging travel imagery
 - **Conversion-Focused:** Clear call-to-action buttons like "Explore Packages" and "Book Now"
 
@@ -23,8 +22,7 @@ A responsive and modern tourism website for a travel company named "WeCan Fly" w
 - HTML5
 - CSS3 (with Custom Properties/Variables)
 - JavaScript (Vanilla)
-- Font Awesome Icons
-- Google Fonts
+- Overpass typeface, self-hosted in `css/fonts`
 
 ## Setup
 
@@ -36,7 +34,8 @@ Simply open the index.html file in your web browser to view the website. No serv
 - Update contact information in contact.html and footer sections
 - Modify package details in packages.html to reflect actual offerings
 - Add Google Analytics or Tag Manager scripts for tracking
-- Integrate Google AdSense when ready by replacing the ad container placeholders
+- Enquiry forms open WhatsApp or email with the message filled in. The number is set at the top of `js/main.js`
+- Photo sources and licences are listed on `credits.html`. Keep that page while the photos are in use
 
 ## Future Enhancements
 
@@ -49,4 +48,4 @@ Simply open the index.html file in your web browser to view the website. No serv
 
 ---
 
-© 2025 WeCan Fly. All rights reserved.
+© 2026 WeCanFlai. All rights reserved.
