@@ -175,8 +175,8 @@
         li.append(el('blockquote', r.text), foot);
         return li;
       };
-      // two identical halves make the loop seamless; short lists repeat to fill wide screens
-      const run = $('.run', box), sets = 2 * Math.ceil(3200 / (list.length * 320));
+      // three identical thirds: one to move through, one to swipe through, one to fill the screen; short lists repeat for wide screens
+      const run = $('.run', box), sets = 3 * Math.ceil(3200 / (list.length * 320));
       for (let i = 0; i < sets; i++) {
         const ul = el('ul');
         if (i) ul.setAttribute('aria-hidden', 'true');
@@ -185,7 +185,13 @@
       }
       if (ready) $('h2', box).textContent = 'What our travellers say';
       box.hidden = false;
-      run.style.setProperty('--t', run.scrollWidth / 2 / 40 + 's');
+      // pixels a second: a phone shows about one card at a time, so it needs a much slower belt
+      const small = matchMedia('(max-width: 900px), (pointer: coarse)');
+      const pace = () => run.style.setProperty('--t', run.scrollWidth / 3 / (small.matches ? 14 : 40) + 's');
+      pace(); small.addEventListener('change', pace);
+      // swiping past the last card carries on from the first
+      const belt = $('.belt', box);
+      belt.addEventListener('scroll', () => { const third = run.scrollWidth / 3; if (!calm.matches && belt.scrollLeft >= third) belt.scrollLeft -= third; }, { passive: true });
       const stop = $('button', box);
       stop.addEventListener('click', () => {
         const paused = box.classList.toggle('paused');

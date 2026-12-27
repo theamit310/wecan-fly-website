@@ -121,8 +121,9 @@ ul.bar b{display:block;font:400 1.4rem/1.2 var(--serif);color:var(--pale);margin
 .run li:nth-child(3n+2){--c:var(--pea)}.run li:nth-child(3n){--c:var(--indigo)}
 .run h3{font:400 1.5rem/1.25 var(--serif);color:var(--c)}.run .fact{justify-content:flex-start;gap:.75rem}.run .fact p{font-size:1.15rem;line-height:1.5}
 .run blockquote{font-size:1.2rem;line-height:1.5}.run footer b{display:block;font:400 1.35rem/1.3 var(--serif);color:var(--c)}.run footer span{display:block}
-.belt:hover .run,.reviews.paused .run{animation-play-state:paused}
-@keyframes belt{to{transform:translateX(-50%)}}
+.belt{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.belt::-webkit-scrollbar{display:none}
+.reviews.paused .run{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(calc(-100%/3))}}
 
 /* closing band */
 .close{text-align:center;padding:8.5rem 0 clamp(4.5rem,8vw,7rem)}.close h2{font-size:clamp(2.8rem,7.4vw,6.4rem);margin:.08em 0 .3em}.close .lede{margin:0 auto 1.75rem}
@@ -220,7 +221,7 @@ summary::after{content:"";width:14px;height:14px;margin-right:4px;border:solid c
   .dock .w{background:var(--gold);color:var(--plum)}.dock .w:active{background:var(--pale)}.dock [aria-current]{color:var(--pale)}
   body:has(input:focus,textarea:focus) .dock{display:none}
   .hero{padding-top:5.75rem}.hero .wrap{grid-template-columns:1fr}.say{padding-bottom:0}.say .btn{flex:1 1 auto}.arches b span{display:block}
-  .phero{padding-top:6rem}.phero .wrap{padding-right:.75rem;gap:.75rem}.phero h1{font-size:clamp(2.2rem,9.8vw,4.5rem)}.phero .jh{width:31vw;aspect-ratio:2/3}
+  .phero{padding-top:6rem}.phero .wrap{padding-right:.75rem;gap:.75rem}.phero h1{font-size:clamp(1.75rem,9vw,4.5rem)}.phero .jh{width:31vw;aspect-ratio:2/3}
   .map .grid{display:flex;flex-direction:column;min-height:0}.map .side{display:contents}.map .side>*{margin-inline:var(--pad)}.map h2{margin-top:3.5rem}
   .map .chips{flex-wrap:nowrap;overflow-x:auto;margin:1.25rem 0 0;padding-inline:var(--pad);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
   .canvas{height:88vw;max-height:520px;min-height:0;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}.map .info{order:3;margin-top:0;min-height:13.5rem;align-content:start;padding-bottom:2.5rem}
@@ -241,6 +242,7 @@ summary::after{content:"";width:14px;height:14px;margin-right:4px;border:solid c
 }
 
 @media(hover:hover) and (pointer:fine){
+  .belt:hover .run{animation-play-state:paused}
   .labels li:not(.ask):hover{transform:translateY(-6px)}a:hover .jh img{transform:scale(1.04)}
   .nav a:not(.btn):hover::after{transform:none}.btn:hover{background:var(--plum);color:#fff}
   .hero .btn:hover,.phero .btn:hover,.close .btn:hover,.foot .btn:hover,.nav .btn:hover,.place .btn:hover,.trip .btn:hover{background:#fff;color:var(--plum)}
